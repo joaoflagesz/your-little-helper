@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, Search, ShoppingBag, X, Minus, Plus, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart";
