@@ -58,7 +58,7 @@ export interface FileRouteTypes {
   fullPaths: keyof FileRoutesByFullPath
   fileRoutesByTo: FileRoutesByTo
   to: keyof FileRoutesByTo
-  id: '__root__' | '/' | '/product/$id' | '/cart' | '/checkout' | '/admin' | '/login' | '/dashboard' | '/products' | '/new' | '/$id' | '/stock' | '/categories' | '/settings'
+  id: '__root__' | '/' | '/product/$id' | '/cart' | '/checkout' | '/admin' | '/login' | '/dashboard' | '/orders' | '/products' | '/new' | '/$id' | '/stock' | '/categories' | '/settings'
   fileRoutesById: Record<string, any>
 }
 export interface RootRouteChildren {
