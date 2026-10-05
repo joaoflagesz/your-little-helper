@@ -4,19 +4,21 @@ import { ArrowDownUp, ArrowRight, Search, Sparkles } from "lucide-react";
 import { StoreHeader, ProductCard } from "@/components/store-shell";
 import { getActiveProducts } from "@/lib/data";
 import { categoryLabels, type Category, type Product } from "@/lib/types";
+import { getCategories, type StoreCategory } from "@/lib/categories";
 import { hasSupabaseConfig } from "@/lib/supabase";
 
 export const Route = createFileRoute("/")({ component: Storefront });
 
 function Storefront() {
   const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<StoreCategory[]>([]);
   const [category, setCategory] = useState<Category | "all">("all");
   const [sort, setSort] = useState("newest");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
-  useEffect(() => { getActiveProducts().then(setProducts).catch(() => setLoadError("Não foi possível carregar o catálogo.")).finally(() => setLoading(false)); }, []);
+  useEffect(() => { getActiveProducts().then(setProducts).catch(() => setLoadError("Não foi possível carregar o catálogo.")).finally(() => setLoading(false)); getCategories().then(setCategories).catch(() => setCategories([])); }, []);
 
   const filtered = useMemo(() => products
     .filter((p) => category === "all" || p.category === category)
@@ -46,7 +48,7 @@ function Storefront() {
             <div className="flex items-center gap-2 rounded-xl border border-white/10 px-3"><ArrowDownUp className="h-4 w-4 text-zinc-500" /><select value={sort} onChange={(e) => setSort(e.target.value)} className="bg-transparent py-2.5 text-sm outline-none"><option value="newest" className="bg-zinc-900">Mais recentes</option><option value="price-low" className="bg-zinc-900">Menor preço</option><option value="price-high" className="bg-zinc-900">Maior preço</option></select></div>
           </div>
         </div>
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-2"><button onClick={() => setCategory("all")} className={category === "all" ? "whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-xs font-semibold text-black transition-all duration-300 scale-105" : "whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-400 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5"}>Todos</button>{(Object.keys(categoryLabels) as Category[]).map((key) => <button key={key} onClick={() => setCategory(key)} className={category === key ? "whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-xs font-semibold text-black" : "whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-400"}>{categoryLabels[key]}</button>)}</div>
+        <div className="mt-6 flex gap-2 overflow-x-auto pb-2"><button onClick={() => setCategory("all")} className={category === "all" ? "whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-xs font-semibold text-black transition-all duration-300 scale-105" : "whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-400 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5"}>Todos</button>{(categories.length ? categories : Object.entries(categoryLabels).map(([id,name]) => ({id,name}))).map((item) => { const key=item.id as Category; return <button key={key} onClick={() => setCategory(key)} className={category === key ? "whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-xs font-semibold text-black" : "whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-400"}>{item.name}</button>; })}</div>
         {!hasSupabaseConfig && <div className="mt-8 rounded-2xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-200">Supabase ainda não está conectado. Configure <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code> para carregar seu catálogo real.</div>}
         {loadError && <div className="mt-8 rounded-2xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-200">{loadError}</div>}
         {loading ? <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{Array.from({length:8}).map((_,i)=><div key={i} className="animate-pulse rounded-2xl bg-white/5"><div className="aspect-[4/5] rounded-2xl bg-white/5"/><div className="p-3"><div className="h-3 w-1/2 rounded bg-white/5"/><div className="mt-2 h-4 w-3/4 rounded bg-white/5"/></div></div>)}</div> : <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{filtered.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
