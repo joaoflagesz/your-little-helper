@@ -1,9 +1,16 @@
 import { supabase } from "./supabase";
 import type { Product, ProductImage, ProductVariant } from "./types";
 
+export async function isAdmin() {
+  const { data: userData } = await supabase.auth.getUser();
+  if (!userData.user) return false;
+  const { data, error } = await supabase.from("admin_users").select("user_id").eq("user_id", userData.user.id).maybeSingle();
+  return !error && Boolean(data);
+}
+
 export async function requireAdmin() {
   const { data } = await supabase.auth.getUser();
-  if (!data.user) throw new Error("AUTH_REQUIRED");
+  if (!data.user || !(await isAdmin())) throw new Error("ADMIN_REQUIRED");
   return data.user;
 }
 
@@ -13,32 +20,18 @@ export async function getAdminProducts() {
   return (data ?? []) as Product[];
 }
 
-export async function saveProduct(input: {
-  id?: string;
-  title: string;
-  description: string;
-  price: number;
-  category: Product["category"];
-  status: Product["status"];
-  variants: Array<{ size: string; stock_quantity: number }>;
-  images: Array<{ image_url: string; is_primary: boolean }>;
-}) {
-  const { data: user } = await supabase.auth.getUser();
-  if (!user.user) throw new Error("AUTH_REQUIRED");
-
+export async function saveProduct(input: { id?: string; title: string; description: string; price: number; category: Product["category"]; status: Product["status"]; variants: Array<{ size: string; stock_quantity: number }>; images: Array<{ image_url: string; is_primary: boolean }> }) {
+  await requireAdmin();
   const payload = { title: input.title, description: input.description, price: input.price, category: input.category, status: input.status };
-  const productResult = input.id
-    ? await supabase.from("products").update(payload).eq("id", input.id).select().single()
-    : await supabase.from("products").insert(payload).select().single();
+  const productResult = input.id ? await supabase.from("products").update(payload).eq("id", input.id).select().single() : await supabase.from("products").insert(payload).select().single();
   if (productResult.error) throw productResult.error;
   const product = productResult.data as Product;
-
   if (input.id) {
     const { error } = await supabase.from("product_variants").delete().eq("product_id", product.id);
     if (error) throw error;
-    await supabase.from("product_images").delete().eq("product_id", product.id);
+    const imageDelete = await supabase.from("product_images").delete().eq("product_id", product.id);
+    if (imageDelete.error) throw imageDelete.error;
   }
-
   if (input.variants.length) {
     const { error } = await supabase.from("product_variants").insert(input.variants.map(v => ({ ...v, product_id: product.id })));
     if (error) throw error;
@@ -51,17 +44,18 @@ export async function saveProduct(input: {
 }
 
 export async function deleteProduct(id: string) {
+  await requireAdmin();
   const { error } = await supabase.from("products").delete().eq("id", id);
   if (error) throw error;
 }
 
 export async function uploadProductImage(file: File) {
+  await requireAdmin();
   const ext = file.name.split(".").pop()?.toLowerCase() ?? "jpg";
   const path = `products/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from("product-media").upload(path, file, { upsert: false, contentType: file.type });
   if (error) throw error;
-  const { data } = supabase.storage.from("product-media").getPublicUrl(path);
-  return data.publicUrl;
+  return supabase.storage.from("product-media").getPublicUrl(path).data.publicUrl;
 }
 
 export type AdminProductData = { product: Product; variants: ProductVariant[]; images: ProductImage[] };
