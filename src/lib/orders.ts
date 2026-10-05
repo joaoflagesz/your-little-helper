@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import { requireAdmin } from "@/lib/admin";
 
 export type OrderStatus = "pending"|"confirmed"|"processing"|"shipped"|"delivered"|"cancelled";
 export type PaymentStatus = "pending"|"paid"|"failed"|"refunded";
@@ -18,17 +19,32 @@ export async function createOrder(input:{customer_name:string;customer_email:str
   if(itemError){await supabase.from("orders").delete().eq("id",data.id);throw itemError;}
   return normalize({...data,order_items:rows});
 }
-export async function getAdminOrders(){
+export async function ensureDemoOrders(){
+  await requireAdmin();
+  const {count,error:countError}=await supabase.from("orders").select("id",{count:"exact",head:true});
+  if(countError)throw countError;
+  if((count??0)>0)return;
+  const demos=[
+    {name:"Carlos Mendes",email:"carlos.demo@example.com",phone:"(11) 99999-1001",address:"Rua Augusta, 1000 — São Paulo/SP",status:"pending",payment_status:"pending",total:299.90,items:[["teste","M","2",149.95]]},
+    {name:"Lucas Almeida",email:"lucas.demo@example.com",phone:"(21) 98888-2002",address:"Av. Atlântica, 500 — Rio de Janeiro/RJ",status:"confirmed",payment_status:"paid",total:389.80,items:[["teste","42","1",389.80]]},
+    {name:"Rafael Costa",email:"rafael.demo@example.com",phone:"(31) 97777-3003",address:"Rua Savassi, 250 — Belo Horizonte/MG",status:"processing",payment_status:"paid",total:249.90,items:[["teste","G","1",249.90]]},
+    {name:"Pedro Martins",email:"pedro.demo@example.com",phone:"(41) 96666-4004",address:"Rua XV, 700 — Curitiba/PR",status:"shipped",payment_status:"paid",total:519.70,items:[["teste","40","1",519.70]]},
+    {name:"André Rocha",email:"andre.demo@example.com",phone:"(51) 95555-5005",address:"Av. Ipiranga, 120 — Porto Alegre/RS",status:"delivered",payment_status:"paid",total:179.90,items:[["teste","Único","1",179.90]]},
+    {name:"Marcos Silva",email:"marcos.demo@example.com",phone:"(85) 94444-6006",address:"Av. Beira-Mar, 900 — Fortaleza/CE",status:"cancelled",payment_status:"refunded",total:329.90,items:[["teste","GG","2",164.95]]}
+  ];
+  for(const d of demos){const {data,error}=await supabase.from("orders").insert({order_number:orderNumber(),customer_name:d.name,customer_email:d.email,customer_phone:d.phone,shipping_address:d.address,status:d.status,payment_method:"demo",payment_status:d.payment_status,subtotal:d.total,total:d.total,is_demo:true}).select().single();if(error)throw error;const {error:itemError}=await supabase.from("order_items").insert(d.items.map(([title,size,qty,price])=>({order_id:data.id,product_id:null,product_title:title,size,quantity:Number(qty),unit_price:Number(price),total_price:Number(price)*Number(qty)})));if(itemError)throw itemError;}
+}
+export async function getAdminOrders(){await requireAdmin();
   const {data,error}=await supabase.from("orders").select("*, order_items(*)").order("created_at",{ascending:false});
   if(error)throw error;
   return (data??[]).map(normalize);
 }
-export async function updateOrderStatus(id:string,status:OrderStatus){
+export async function updateOrderStatus(id:string,status:OrderStatus){await requireAdmin();
   const {data,error}=await supabase.from("orders").update({status,updated_at:new Date().toISOString()}).eq("id",id).select().single();
   if(error)throw error;
   return normalize(data);
 }
-export async function updatePaymentStatus(id:string,payment_status:PaymentStatus){
+export async function updatePaymentStatus(id:string,payment_status:PaymentStatus){await requireAdmin();
   const {data,error}=await supabase.from("orders").update({payment_status,updated_at:new Date().toISOString()}).eq("id",id).select().single();
   if(error)throw error;
   return normalize(data);
