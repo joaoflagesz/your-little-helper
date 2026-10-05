@@ -25,7 +25,7 @@ function ProductPage() {
   function buy() {
     if (!selectedSize) return;
     addItem(product, selectedSize);
-    navigate({ to: "/" });
+    navigate({ to: "/cart" });
   }
 
   return <div className="min-h-screen bg-[#090909] text-white"><StoreHeader /><main className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
