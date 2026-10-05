@@ -23,8 +23,8 @@ export function AdminShell() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
-      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-white/10 bg-[#0d0d0d] p-5 md:block">
+    <div className="min-h-screen bg-[#0a0a0a] text-white atelier-fade">
+      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-white/10 bg-[#0d0d0d] p-5 md:block animate-[atelier-fade-in_.5s_ease-out]">
         <Link to="/" className="block px-3 py-4 text-lg font-black">
           ATELIER<span className="text-zinc-500">/01</span>
         </Link>
@@ -33,9 +33,9 @@ export function AdminShell() {
             <Link
               key={to}
               to={to}
-              className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-zinc-400 hover:bg-white/5 hover:text-white"
+              className="group flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-zinc-400 transition-all duration-300 hover:translate-x-1 hover:bg-white/5 hover:text-white"
             >
-              <Icon className="h-4 w-4" /> {label}
+              <Icon className="h-4 w-4 transition-transform duration-300 group-hover:scale-110" /> {label}
             </Link>
           ))}
           <Link
