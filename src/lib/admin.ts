@@ -52,3 +52,29 @@ export async function deleteProduct(id:string){await requireAdmin();const {error
 export async function uploadProductImage(file:File){await requireAdmin();const ext=file.name.split(".").pop()?.toLowerCase()??"jpg";const path=`products/${crypto.randomUUID()}.${ext}`;const {error}=await supabase.storage.from("product-media").upload(path,file,{upsert:false,contentType:file.type});if(error)throw error;return supabase.storage.from("product-media").getPublicUrl(path).data.publicUrl;}
 export type AdminProductData={product:Product;variants:ProductVariant[];images:ProductImage[]};
 export async function updateVariantStock(variantId:string,stockQuantity:number){await requireAdmin();const{error}=await supabase.from("product_variants").update({stock_quantity:Math.max(0,Math.floor(stockQuantity))}).eq("id",variantId);if(error)throw error;}
+
+
+export async function updateProductStatus(productId:string,status:Product["status"]){
+  await requireAdmin();
+  const {error}=await supabase.from("products").update({status}).eq("id",productId);
+  if(error)throw error;
+}
+
+export async function duplicateProduct(productId:string){
+  await requireAdmin();
+  const {data:source,error:sourceError}=await supabase.from("products").select("*, product_variants(*), product_images(*)").eq("id",productId).single();
+  if(sourceError)throw sourceError;
+  const {data:created,error:createError}=await supabase.from("products").insert({
+    title:`${source.title} (cópia)`,
+    description:source.description??"",
+    price:Number(source.price)||0,
+    category:source.category,
+    status:"draft",
+  }).select().single();
+  if(createError)throw createError;
+  const variants=(source.product_variants??[]).map((v:any)=>({product_id:created.id,size:v.size,stock_quantity:Number(v.stock_quantity)||0}));
+  if(variants.length){const {error}=await supabase.from("product_variants").insert(variants);if(error)throw error;}
+  const images=(source.product_images??[]).map((i:any)=>({product_id:created.id,image_url:i.image_url,is_primary:Boolean(i.is_primary)}));
+  if(images.length){const {error}=await supabase.from("product_images").insert(images);if(error)throw error;}
+  return normalizeProduct({...created,product_variants:variants,product_images:images});
+}
