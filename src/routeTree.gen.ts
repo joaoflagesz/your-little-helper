@@ -5,6 +5,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProductIdRouteImport } from './routes/product/$id'
+import { Route as CartRouteImport } from './routes/cart'
+import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminDashboardRouteImport } from './routes/admin/dashboard'
@@ -15,6 +17,8 @@ import { Route as AdminProductsIdRouteImport } from './routes/admin/products/$id
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const ProductIdRoute = ProductIdRouteImport.update({ id: '/product/$id', path: '/product/$id', getParentRoute: () => rootRouteImport } as any)
+const CartRoute = CartRouteImport.update({ id: '/cart', path: '/cart', getParentRoute: () => rootRouteImport } as any)
+const CheckoutRoute = CheckoutRouteImport.update({ id: '/checkout', path: '/checkout', getParentRoute: () => rootRouteImport } as any)
 const AdminRoute = AdminRouteImport.update({ id: '/admin', path: '/admin', getParentRoute: () => rootRouteImport } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({ id: '/login', path: '/login', getParentRoute: () => AdminRoute } as any)
 const AdminDashboardRoute = AdminDashboardRouteImport.update({ id: '/dashboard', path: '/dashboard', getParentRoute: () => AdminRoute } as any)
@@ -26,6 +30,8 @@ const AdminProductsIdRoute = AdminProductsIdRouteImport.update({ id: '/$id', pat
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/product/$id': typeof ProductIdRoute
+  '/cart': typeof CartRoute
+  '/checkout': typeof CheckoutRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/dashboard': typeof AdminDashboardRoute
   '/admin/products/': typeof AdminProductsIndexRoute
@@ -85,6 +91,8 @@ const adminChildren: AdminRouteChildren = {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute,
   ProductIdRoute,
+  CartRoute,
+  CheckoutRoute,
   AdminRoute: AdminRoute._addFileChildren(adminChildren),
 }
 
