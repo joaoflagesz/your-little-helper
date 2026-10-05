@@ -7,3 +7,6 @@ export async function getCategories(){const{data,error}=await supabase.from("cat
 export async function createCategory(name:string){await requireAdmin();const slug=slugify(name);const{data,error}=await supabase.from("categories").insert({id:slug,name:name.trim(),slug,active:true}).select("id,name,slug,active,sort_order").single();if(error)throw error;return data as StoreCategory}
 export async function updateCategory(id:string,name:string){await requireAdmin();const{data,error}=await supabase.from("categories").update({name:name.trim(),slug:slugify(name)}).eq("id",id).select("id,name,slug,active,sort_order").single();if(error)throw error;return data as StoreCategory}
 export async function deleteCategory(id:string){await requireAdmin();const{error}=await supabase.from("categories").delete().eq("id",id);if(error)throw error}
+
+export async function getAllCategories(){await requireAdmin();const{data,error}=await supabase.from("categories").select("id,name,slug,active,sort_order").order("sort_order").order("name");if(error)throw error;return(data??[]) as StoreCategory[]}
+export async function toggleCategory(id:string,active:boolean){await requireAdmin();const{data,error}=await supabase.from("categories").update({active}).eq("id",id).select("id,name,slug,active,sort_order").single();if(error)throw error;return data as StoreCategory}
