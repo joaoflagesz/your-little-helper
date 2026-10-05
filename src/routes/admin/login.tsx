@@ -14,8 +14,8 @@ function Login() {
   async function submit(e: FormEvent) {
     e.preventDefault(); setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) { setLoading(false); return toast.error(error.message); }
-    if (!(await isAdmin())) { await supabase.auth.signOut(); setLoading(false); return toast.error("Este usuário não possui acesso de administrador."); }
+    if (error) { setLoading(false); return toast.error(`Falha no login: ${error.message}`); }
+    if (!(await isAdmin())) { await supabase.auth.signOut(); setLoading(false); return toast.error("Login aceito, mas esta conta não está cadastrada em admin_users no Supabase."); }
     setLoading(false); toast.success("Login realizado."); navigate({ to: "/admin/dashboard" });
   }
 
