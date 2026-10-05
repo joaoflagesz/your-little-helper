@@ -1,5 +1,5 @@
 import { Link, Outlet, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, Package, LogOut, Plus, Store } from "lucide-react";
+import { LayoutDashboard, Package, LogOut, Plus, Store, Boxes, Tags, Settings } from "lucide-react";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 
@@ -7,6 +7,9 @@ const navItems = [
   { to: "/admin/dashboard", label: "Dashboard", Icon: LayoutDashboard },
   { to: "/admin/products", label: "Produtos", Icon: Package },
   { to: "/admin/products/new", label: "Novo produto", Icon: Plus },
+  { to: "/admin/stock", label: "Estoque", Icon: Boxes },
+  { to: "/admin/categories", label: "Categorias", Icon: Tags },
+  { to: "/admin/settings", label: "Configurações", Icon: Settings },
 ] as const;
 
 export function AdminShell() {
