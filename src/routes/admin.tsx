@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, useLocation } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin-shell";
 import { isAdmin } from "@/lib/admin";
 
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminLayout() {
-  const path = window.location.pathname;
-  if (path === "/admin/login") return <Outlet />;
+  const location = useLocation();
+  if (location.pathname === "/admin/login") return <Outlet />;
   return <AdminShell />;
 }
