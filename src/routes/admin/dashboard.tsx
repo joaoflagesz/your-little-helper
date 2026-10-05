@@ -1,17 +1,24 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Package, Plus, Tags, AlertTriangle } from "lucide-react";
+import { AlertTriangle, ArrowRight, Boxes, ExternalLink, Package, Plus, Tags, TrendingUp } from "lucide-react";
 import { getAdminProducts } from "@/lib/admin";
 import type { Product } from "@/lib/types";
-
+import { categoryLabels } from "@/lib/types";
+import { primaryImage } from "@/lib/data";
 export const Route = createFileRoute("/admin/dashboard")({ component: Dashboard });
-
 function Dashboard() {
-  const [products, setProducts] = useState<Product[]>([]);
-  useEffect(() => { getAdminProducts().then(setProducts).catch(console.error); }, []);
-  const out = products.filter(p => !(p.product_variants?.some(v => v.stock_quantity > 0))).length;
-  const categories = new Set(products.map(p => p.category)).size;
-  return <div className="p-5 sm:p-8 atelier-reveal"><div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><div><p className="text-sm text-zinc-500">Visão geral</p><h1 className="mt-1 text-3xl font-black">Dashboard</h1></div><Link to="/admin/products/new" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-1 hover:border-white/20"><Plus className="h-4 w-4" /> Novo produto</Link></div>
-    <div className="mt-8 grid gap-4 sm:grid-cols-3">{[[Package, "Produtos", products.length], [AlertTriangle, "Sem estoque", out], [Tags, "Categorias ativas", categories]].map(([Icon, label, value]) => <div key={String(label)} className="rounded-2xl border border-white/10 bg-white/[.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20"><Icon className="h-5 w-5 text-zinc-500" /><p className="mt-6 text-sm text-zinc-500">{String(label)}</p><p className="mt-1 text-3xl font-black">{String(value)}</p></div>)}</div>
-  </div>;
+ const [products,setProducts]=useState<Product[]>([]); const [loading,setLoading]=useState(true);
+ useEffect(()=>{getAdminProducts().then(setProducts).catch(()=>{}).finally(()=>setLoading(false))},[]);
+ const stats=useMemo(()=>({total:products.length,active:products.filter(p=>p.status==="active").length,out:products.filter(p=>!(p.product_variants?.some(v=>v.stock_quantity>0))).length,categories:new Set(products.map(p=>p.category)).size,units:products.reduce((s,p)=>s+(p.product_variants??[]).reduce((n,v)=>n+v.stock_quantity,0),0)}),[products]);
+ const low=products.flatMap(p=>(p.product_variants??[]).filter(v=>v.stock_quantity>0&&v.stock_quantity<=3).map(v=>({p,v}))).slice(0,6);
+ const recent=[...products].sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).slice(0,5);
+ return <div className="p-5 sm:p-8 atelier-reveal">
+  <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><div><p className="text-sm text-zinc-500">Visão geral da operação</p><h1 className="mt-1 text-3xl font-black">Dashboard</h1><p className="mt-2 text-sm text-zinc-500">Acompanhe catálogo e estoque em um só lugar.</p></div><div className="flex flex-wrap gap-2"><Link to="/admin/stock" className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm font-bold hover:bg-white/5"><Boxes className="h-4 w-4"/> Estoque</Link><Link to="/admin/products/new" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-black transition hover:-translate-y-1"><Plus className="h-4 w-4"/> Novo produto</Link></div></div>
+  {loading?<div className="mt-8 rounded-2xl border border-white/10 p-10 text-zinc-500">Carregando painel...</div>:<>
+  <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">{[[Package,"Produtos",stats.total],[TrendingUp,"Ativos",stats.active],[AlertTriangle,"Sem estoque",stats.out],[Tags,"Categorias",stats.categories],[Boxes,"Unidades",stats.units]].map(([Icon,label,value])=><div key={String(label)} className="rounded-2xl border border-white/10 bg-white/[.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20"><Icon className="h-5 w-5 text-zinc-500"/><p className="mt-6 text-xs text-zinc-500">{String(label)}</p><p className="mt-1 text-3xl font-black">{String(value)}</p></div>)}</div>
+  <div className="mt-7 grid gap-5 xl:grid-cols-[1.2fr_.8fr]">
+   <section className="rounded-2xl border border-white/10 bg-white/[.02]"><div className="flex items-center justify-between border-b border-white/10 p-5"><div><h2 className="font-bold">Produtos recentes</h2><p className="text-xs text-zinc-500">Últimos itens cadastrados</p></div><Link to="/admin/products" className="text-xs text-zinc-400 hover:text-white">Ver todos <ArrowRight className="ml-1 inline h-3.5 w-3.5"/></Link></div>{recent.map(p=><div key={p.id} className="flex items-center gap-3 border-b border-white/10 p-4 last:border-0"><img src={primaryImage(p)} className="h-12 w-10 rounded-lg object-cover" alt=""/><div className="min-w-0 flex-1"><p className="truncate font-semibold">{p.title}</p><p className="text-xs text-zinc-500">{categoryLabels[p.category]} · R$ {p.price.toFixed(2).replace(".",",")}</p></div><Link to="/admin/products/$id" params={{id:p.id}} className="rounded-lg border border-white/10 p-2 hover:bg-white/5"><ExternalLink className="h-4 w-4"/></Link></div>)}</section>
+   <section className="rounded-2xl border border-amber-400/15 bg-amber-400/[.03]"><div className="border-b border-white/10 p-5"><h2 className="font-bold">Estoque baixo</h2><p className="text-xs text-zinc-500">Itens com até 3 unidades</p></div>{low.length?low.map(({p,v})=><div key={v.id} className="flex items-center justify-between border-b border-white/10 p-4 last:border-0"><div><p className="text-sm font-semibold">{p.title}</p><p className="text-xs text-zinc-500">Tamanho {v.size}</p></div><span className="font-black text-amber-300">{v.stock_quantity}</span></div>):<div className="p-6 text-sm text-zinc-500">Nenhum alerta no momento.</div>}<Link to="/admin/stock" className="block p-4 text-sm font-semibold hover:bg-white/5">Abrir estoque <ArrowRight className="ml-1 inline h-4 w-4"/></Link></section>
+  </div></>}
+ </div>;
 }
