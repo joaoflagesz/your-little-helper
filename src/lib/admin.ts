@@ -73,7 +73,7 @@ export async function getAdminProducts() {
 
   let products = (data ?? []).map(normalizeProduct);
 
-  if (products.length === 0) {
+  if (products.length < 12) {
     await seedDemoProducts();
 
     const { data: seeded, error: seedError } = await supabase
