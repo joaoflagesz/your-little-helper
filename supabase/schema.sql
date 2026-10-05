@@ -1,5 +1,14 @@
 create extension if not exists "pgcrypto";
 
+create table if not exists public.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+alter table public.admin_users enable row level security;
+
+drop policy if exists "Admins can read own admin record" on public.admin_users;
+create policy "Admins can read own admin record" on public.admin_users for select to authenticated using (user_id = auth.uid());
+
 create table if not exists public.products (
   id uuid primary key default gen_random_uuid(),
   title text not null,
@@ -35,26 +44,26 @@ alter table public.product_variants enable row level security;
 alter table public.product_images enable row level security;
 
 drop policy if exists "Public can read active products" on public.products;
-create policy "Public can read active products" on public.products for select using (status = 'active' or auth.uid() is not null);
+create policy "Public can read active products" on public.products for select using (status = 'active' or exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
-drop policy if exists "Authenticated users can manage products" on public.products;
-create policy "Authenticated users can manage products" on public.products for all to authenticated using (true) with check (true);
+drop policy if exists "Admins can manage products" on public.products;
+create policy "Admins can manage products" on public.products for all to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid())) with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
 drop policy if exists "Public can read variants for active products" on public.product_variants;
 create policy "Public can read variants for active products" on public.product_variants for select using (
-  exists (select 1 from public.products p where p.id = product_id and (p.status = 'active' or auth.uid() is not null))
+  exists (select 1 from public.products p where p.id = product_id and (p.status = 'active' or exists (select 1 from public.admin_users a where a.user_id = auth.uid())))
 );
 
-drop policy if exists "Authenticated users can manage variants" on public.product_variants;
-create policy "Authenticated users can manage variants" on public.product_variants for all to authenticated using (true) with check (true);
+drop policy if exists "Admins can manage variants" on public.product_variants;
+create policy "Admins can manage variants" on public.product_variants for all to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid())) with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
 drop policy if exists "Public can read images for active products" on public.product_images;
 create policy "Public can read images for active products" on public.product_images for select using (
-  exists (select 1 from public.products p where p.id = product_id and (p.status = 'active' or auth.uid() is not null))
+  exists (select 1 from public.products p where p.id = product_id and (p.status = 'active' or exists (select 1 from public.admin_users a where a.user_id = auth.uid())))
 );
 
-drop policy if exists "Authenticated users can manage images" on public.product_images;
-create policy "Authenticated users can manage images" on public.product_images for all to authenticated using (true) with check (true);
+drop policy if exists "Admins can manage images" on public.product_images;
+create policy "Admins can manage images" on public.product_images for all to authenticated using (exists (select 1 from public.admin_users a where a.user_id = auth.uid())) with check (exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
 insert into storage.buckets (id, name, public) values ('product-media', 'product-media', true)
 on conflict (id) do update set public = true;
@@ -62,14 +71,15 @@ on conflict (id) do update set public = true;
 drop policy if exists "Public can read product media" on storage.objects;
 create policy "Public can read product media" on storage.objects for select using (bucket_id = 'product-media');
 
-drop policy if exists "Authenticated users can upload product media" on storage.objects;
-create policy "Authenticated users can upload product media" on storage.objects for insert to authenticated with check (bucket_id = 'product-media');
+drop policy if exists "Admins can upload product media" on storage.objects;
+create policy "Admins can upload product media" on storage.objects for insert to authenticated with check (bucket_id = 'product-media' and exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
-drop policy if exists "Authenticated users can update product media" on storage.objects;
-create policy "Authenticated users can update product media" on storage.objects for update to authenticated using (bucket_id = 'product-media') with check (bucket_id = 'product-media');
+drop policy if exists "Admins can update product media" on storage.objects;
+create policy "Admins can update product media" on storage.objects for update to authenticated using (bucket_id = 'product-media' and exists (select 1 from public.admin_users a where a.user_id = auth.uid())) with check (bucket_id = 'product-media' and exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
-drop policy if exists "Authenticated users can delete product media" on storage.objects;
-create policy "Authenticated users can delete product media" on storage.objects for delete to authenticated using (bucket_id = 'product-media');
+drop policy if exists "Admins can delete product media" on storage.objects;
+create policy "Admins can delete product media" on storage.objects for delete to authenticated using (bucket_id = 'product-media' and exists (select 1 from public.admin_users a where a.user_id = auth.uid()));
 
--- Crie o primeiro usuário em Authentication > Users.
--- Em produção, se houver múltiplos papéis, substitua as policies authenticated por uma tabela/claim de admin.
+-- 1) Crie um usuário em Authentication > Users.
+-- 2) Copie o UUID desse usuário e execute:
+-- insert into public.admin_users (user_id) values ('UUID-DO-USUARIO');
