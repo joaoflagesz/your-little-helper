@@ -1,24 +1,32 @@
-# Your Little Helper
+# ATELIER/01 — Full-Stack E-commerce
 
-oi
+E-commerce de moda masculina independente com storefront público, carrinho local e painel administrativo protegido por Supabase.
 
-This project was built with [Lovable](https://lovable.dev).
+## Stack
+- React 19 + TanStack Start/Router
+- Tailwind CSS
+- Supabase Auth + Postgres + Storage
+- Lucide + Sonner
+- Radix-compatible UI primitives
 
-## Build with Lovable
+## Configuração Supabase
+1. Crie um projeto no Supabase.
+2. Abra o SQL Editor e execute `supabase/schema.sql`.
+3. Em Authentication > Users, crie o primeiro usuário administrador.
+4. Copie `.env.example` para `.env.local`.
+5. Preencha `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
+6. Rode `npm install` e `npm run dev`.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/556b5da1-e8f0-4123-a5e9-e368ae65357b).
+O bucket público `product-media` é criado pelo SQL. O frontend nunca usa a service-role key; operações administrativas usam a sessão autenticada.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Rotas
+- `/` — storefront
+- `/product/:id` — detalhe do produto
+- `/admin/login` — autenticação
+- `/admin/dashboard` — métricas
+- `/admin/products` — gerenciamento
+- `/admin/products/new` — cadastro
+- `/admin/products/:id` — edição
 
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+## Segurança
+RLS protege produtos, variantes e imagens. O frontend usa somente a chave anon/public do Supabase + Supabase Auth. Nunca coloque a service-role key em uma variável `VITE_*`.
