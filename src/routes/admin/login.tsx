@@ -2,23 +2,21 @@ import { FormEvent, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, LockKeyhole } from "lucide-react";
 import { toast } from "sonner";
+import { isAdmin } from "@/lib/admin";
 import { supabase, hasSupabaseConfig } from "@/lib/supabase";
 
 export const Route = createFileRoute("/admin/login")({ component: Login });
 
 function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [loading, setLoading] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault(); setLoading(true);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-    if (error) return toast.error(error.message);
-    toast.success("Login realizado.");
-    navigate({ to: "/admin/dashboard" });
+    if (error) { setLoading(false); return toast.error(error.message); }
+    if (!(await isAdmin())) { await supabase.auth.signOut(); setLoading(false); return toast.error("Este usuário não possui acesso de administrador."); }
+    setLoading(false); toast.success("Login realizado."); navigate({ to: "/admin/dashboard" });
   }
 
   return <main className="flex min-h-screen items-center justify-center bg-[#080808] px-4 text-white"><div className="w-full max-w-md">
