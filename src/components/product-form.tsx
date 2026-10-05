@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ImagePlus, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
-import { categoryLabels, categorySizes, type Category, type Product, type ProductImage, type ProductVariant } from "@/lib/types";
+import { categoryLabels, sizesForCategory, type Category, type Product } from "@/lib/types";
 import { saveProduct, uploadProductImage } from "@/lib/admin";
 import { primaryImage } from "@/lib/data";
 
@@ -21,12 +21,12 @@ export function ProductForm({ product }: Props) {
 
   useEffect(() => {
     if (!product || variants.length) return;
-    setVariants(categorySizes[product.category].map(size => ({ size, stock_quantity: 0 })));
+    setVariants(sizesForCategory(product.category).map(size => ({ size, stock_quantity: 0 })));
   }, [product, variants.length]);
 
   function changeCategory(value: Category) {
     setCategory(value);
-    if (!product) setVariants(categorySizes[value].map(size => ({ size, stock_quantity: 0 })));
+    if (!product) setVariants(sizesForCategory(value).map(size => ({ size, stock_quantity: 0 })));
   }
 
   async function upload(files: FileList | null) {
