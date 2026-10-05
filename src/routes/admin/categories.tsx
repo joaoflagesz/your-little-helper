@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Pencil, Tags, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
-import { createCategory, deleteCategory, getAllCategories, getCategories, toggleCategory, updateCategory, type StoreCategory } from "@/lib/categories";
+import { createCategory, deleteCategory, getAllCategories, toggleCategory, updateCategory, type StoreCategory } from "@/lib/categories";
 export const Route = createFileRoute("/admin/categories")({ component: Categories });
 function Categories(){
  const [items,setItems]=useState<StoreCategory[]>([]),[name,setName]=useState(""),[editing,setEditing]=useState<StoreCategory|null>(null),[saving,setSaving]=useState(false),[loading,setLoading]=useState(true);
