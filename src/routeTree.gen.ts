@@ -14,6 +14,9 @@ import { Route as AdminProductsRouteImport } from './routes/admin/products'
 import { Route as AdminProductsIndexRouteImport } from './routes/admin/products/index'
 import { Route as AdminProductsNewRouteImport } from './routes/admin/products/new'
 import { Route as AdminProductsIdRouteImport } from './routes/admin/products/$id'
+import { Route as AdminStockRouteImport } from './routes/admin/stock'
+import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
 const ProductIdRoute = ProductIdRouteImport.update({ id: '/product/$id', path: '/product/$id', getParentRoute: () => rootRouteImport } as any)
@@ -26,6 +29,9 @@ const AdminProductsRoute = AdminProductsRouteImport.update({ id: '/products', pa
 const AdminProductsIndexRoute = AdminProductsIndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => AdminProductsRoute } as any)
 const AdminProductsNewRoute = AdminProductsNewRouteImport.update({ id: '/new', path: '/new', getParentRoute: () => AdminProductsRoute } as any)
 const AdminProductsIdRoute = AdminProductsIdRouteImport.update({ id: '/$id', path: '/$id', getParentRoute: () => AdminProductsRoute } as any)
+const AdminStockRoute = AdminStockRouteImport.update({ id: '/stock', path: '/stock', getParentRoute: () => AdminRoute } as any)
+const AdminCategoriesRoute = AdminCategoriesRouteImport.update({ id: '/categories', path: '/categories', getParentRoute: () => AdminRoute } as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({ id: '/settings', path: '/settings', getParentRoute: () => AdminRoute } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -58,6 +64,9 @@ export interface AdminRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminProductsRoute: typeof AdminProductsRoute
+  AdminStockRoute: typeof AdminStockRoute
+  AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
 }
 export interface AdminProductsRouteChildren {
   AdminProductsIndexRoute: typeof AdminProductsIndexRoute
@@ -89,6 +98,9 @@ const adminChildren: AdminRouteChildren = {
   AdminLoginRoute,
   AdminDashboardRoute,
   AdminProductsRoute: AdminProductsRoute._addFileChildren(adminProductsChildren),
+  AdminStockRoute,
+  AdminCategoriesRoute,
+  AdminSettingsRoute,
 }
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute,
