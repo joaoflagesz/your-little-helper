@@ -13,8 +13,10 @@ function Storefront() {
   const [category, setCategory] = useState<Category | "all">("all");
   const [sort, setSort] = useState("newest");
   const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
-  useEffect(() => { getActiveProducts().then(setProducts).catch(console.error); }, []);
+  useEffect(() => { getActiveProducts().then(setProducts).catch(() => setLoadError("Não foi possível carregar o catálogo.")).finally(() => setLoading(false)); }, []);
 
   const filtered = useMemo(() => products
     .filter((p) => category === "all" || p.category === category)
@@ -46,8 +48,9 @@ function Storefront() {
         </div>
         <div className="mt-6 flex gap-2 overflow-x-auto pb-2"><button onClick={() => setCategory("all")} className={category === "all" ? "whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-xs font-semibold text-black" : "whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-400"}>Todos</button>{(Object.keys(categoryLabels) as Category[]).map((key) => <button key={key} onClick={() => setCategory(key)} className={category === key ? "whitespace-nowrap rounded-full border border-white bg-white px-4 py-2 text-xs font-semibold text-black" : "whitespace-nowrap rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-zinc-400"}>{categoryLabels[key]}</button>)}</div>
         {!hasSupabaseConfig && <div className="mt-8 rounded-2xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-200">Supabase ainda não está conectado. Configure <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_ANON_KEY</code> para carregar seu catálogo real.</div>}
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{filtered.map((product) => <ProductCard key={product.id} product={product} />)}</div>
-        {hasSupabaseConfig && filtered.length === 0 && <p className="py-24 text-center text-zinc-500">Nenhum produto encontrado.</p>}
+        {loadError && <div className="mt-8 rounded-2xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-200">{loadError}</div>}
+        {loading ? <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{Array.from({length:8}).map((_,i)=><div key={i} className="animate-pulse rounded-2xl bg-white/5"><div className="aspect-[4/5] rounded-2xl bg-white/5"/><div className="p-3"><div className="h-3 w-1/2 rounded bg-white/5"/><div className="mt-2 h-4 w-3/4 rounded bg-white/5"/></div></div>)}</div> : <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-6">{filtered.map((product) => <ProductCard key={product.id} product={product} />)}</div>}
+        {hasSupabaseConfig && !loading && filtered.length === 0 && <p className="py-24 text-center text-zinc-500">Nenhum produto encontrado.</p>}
       </section>
       <footer className="border-t border-white/10 px-4 py-10 text-sm text-zinc-500 sm:px-6"><div className="mx-auto flex max-w-7xl justify-between gap-4"><span className="font-bold text-white">ATELIER/01</span><span>Independent men's fashion.</span><Link to="/admin/login" className="hover:text-white">Admin</Link></div></footer>
     </div>
