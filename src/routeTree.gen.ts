@@ -44,6 +44,9 @@ export interface FileRoutesByFullPath {
   '/admin/products/new': typeof AdminProductsNewRoute
   '/admin/products/$id': typeof AdminProductsIdRoute
   '/admin/products': typeof AdminProductsRoute
+  '/admin/stock': typeof AdminStockRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/admin': typeof AdminRoute
 }
 export interface FileRoutesByTo extends FileRoutesByFullPath {}
@@ -52,7 +55,7 @@ export interface FileRouteTypes {
   fullPaths: keyof FileRoutesByFullPath
   fileRoutesByTo: FileRoutesByTo
   to: keyof FileRoutesByTo
-  id: '__root__' | '/' | '/product/$id' | '/admin' | '/login' | '/dashboard' | '/products' | '/new' | '/$id'
+  id: '__root__' | '/' | '/product/$id' | '/cart' | '/checkout' | '/admin' | '/login' | '/dashboard' | '/products' | '/new' | '/$id' | '/stock' | '/categories' | '/settings'
   fileRoutesById: Record<string, any>
 }
 export interface RootRouteChildren {
@@ -86,6 +89,9 @@ declare module '@tanstack/react-router' {
     '/admin/products/': { id: '/'; path: '/'; fullPath: '/admin/products/'; preLoaderRoute: typeof AdminProductsIndexRouteImport; parentRoute: typeof AdminProductsRouteImport }
     '/admin/products/new': { id: '/new'; path: '/new'; fullPath: '/admin/products/new'; preLoaderRoute: typeof AdminProductsNewRouteImport; parentRoute: typeof AdminProductsRouteImport }
     '/admin/products/$id': { id: '/$id'; path: '/$id'; fullPath: '/admin/products/$id'; preLoaderRoute: typeof AdminProductsIdRouteImport; parentRoute: typeof AdminProductsRouteImport }
+    '/admin/stock': { id: '/stock'; path: '/stock'; fullPath: '/admin/stock'; preLoaderRoute: typeof AdminStockRouteImport; parentRoute: typeof AdminRouteImport }
+    '/admin/categories': { id: '/categories'; path: '/categories'; fullPath: '/admin/categories'; preLoaderRoute: typeof AdminCategoriesRouteImport; parentRoute: typeof AdminRouteImport }
+    '/admin/settings': { id: '/settings'; path: '/settings'; fullPath: '/admin/settings'; preLoaderRoute: typeof AdminSettingsRouteImport; parentRoute: typeof AdminRouteImport }
   }
 }
 
