@@ -15,8 +15,8 @@ function normalizeProduct(product:any):Product{return {...product,price:Number(p
 
 export async function getActiveProducts(){
  const {data,error}=await supabase.from("products").select("*, product_variants(*), product_images(*)").eq("status","active").order("created_at",{ascending:false});
- if(error || !data?.length) return demoProducts;
- return data.map(normalizeProduct);
+ if(error) return demoProducts;
+ return [...data.map(normalizeProduct), ...demoProducts];
 }
 export async function getProduct(id:string){
  const {data,error}=await supabase.from("products").select("*, product_variants(*), product_images(*)").eq("id",id).maybeSingle();
