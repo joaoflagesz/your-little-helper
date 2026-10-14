@@ -1,61 +1,110 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+type CatalogProduct = { title: string; price: number; stock: number };
+type CartLine = { id: string; quantity: number };
+
+const catalog: Record<string, CatalogProduct> = {
+  a1: { title: "Runner Velocity X", price: 429.9, stock: 18 },
+  a2: { title: "Camiseta Core Training", price: 119.9, stock: 34 },
+  a3: { title: "Jaqueta Wind Tech", price: 289.9, stock: 12 },
+  a4: { title: "Calça Jogger Motion", price: 199.9, stock: 25 },
+  a5: { title: "Hoodie Essential Heavy", price: 249.9, stock: 22 },
+  a6: { title: "Tênis Urban Court", price: 349.9, stock: 16 },
+  a7: { title: "Shorts Performance 2-in-1", price: 139.9, stock: 29 },
+  a8: { title: "Mochila Active 24L", price: 229.9, stock: 11 },
+  a9: { title: "Regata Aero Dry", price: 89.9, stock: 31 },
+  a10: { title: "Boné Everyday 6-Panel", price: 79.9, stock: 40 },
+  a11: { title: "Meia Sport Cushion 3-Pack", price: 59.9, stock: 55 },
+  a12: { title: "Tênis Trail Terra", price: 489.9, stock: 9 },
+};
+
 export const Route = createFileRoute("/api/mercadopago/create-preference")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const token = process.env.MERCADOPAGO_ACCESS_TOKEN;
+        const token = typeof process !== "undefined" ? process.env.MERCADOPAGO_ACCESS_TOKEN : undefined;
         if (!token) {
-          return Response.json({ error: "Configure MERCADOPAGO_ACCESS_TOKEN no servidor." }, { status: 503 });
+          return Response.json(
+            { error: "Configure MERCADOPAGO_ACCESS_TOKEN nas variáveis secretas do servidor." },
+            { status: 503 },
+          );
         }
+
         try {
-          const body = await request.json();
-          if (!Array.isArray(body.items) || body.items.length === 0) {
-            return Response.json({ error: "Sacola vazia." }, { status: 400 });
+          const body = await request.json() as { items?: CartLine[]; email?: string };
+          const email = typeof body.email === "string" ? body.email.trim() : "";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return Response.json({ error: "Informe um e-mail válido." }, { status: 400 });
           }
-          const catalog = {
-            a1: ["Runner Velocity X", 429.9], a2: ["Camiseta Core Training", 119.9],
-            a3: ["Jaqueta Wind Tech", 289.9], a4: ["Calça Jogger Motion", 199.9],
-            a5: ["Hoodie Essential Heavy", 249.9], a6: ["Tênis Urban Court", 349.9],
-            a7: ["Shorts Performance 2-in-1", 139.9], a8: ["Mochila Active 24L", 229.9],
-            a9: ["Regata Aero Dry", 89.9], a10: ["Boné Everyday 6-Panel", 79.9],
-            a11: ["Meia Sport Cushion 3-Pack", 59.9], a12: ["Tênis Trail Terra", 489.9],
-          } as Record<string, [string, number]>;
-          const items = body.items.map((line: { id: string; quantity: number }) => {
-            const product = catalog[line.id];
-            if (!product || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > 55) {
-              throw new Error("Produto ou quantidade inválida.");
+          if (!Array.isArray(body.items) || body.items.length < 1 || body.items.length > 30) {
+            return Response.json({ error: "A sacola está vazia ou contém itens demais." }, { status: 400 });
+          }
+
+          const items = [];
+          for (const line of body.items) {
+            const product = catalog[line?.id];
+            if (!product || !Number.isInteger(line.quantity) || line.quantity < 1 || line.quantity > product.stock) {
+              return Response.json({ error: "Produto ou quantidade inválida." }, { status: 400 });
             }
-            return { id: line.id, title: product[0], quantity: line.quantity, currency_id: "BRL", unit_price: product[1] };
-          });
-          const subtotal = items.reduce((sum: number, item: { unit_price: number; quantity: number }) => sum + item.unit_price * item.quantity, 0);
-          if (subtotal < 299) items.push({ id: "frete", title: "Frete", quantity: 1, currency_id: "BRL", unit_price: 19.9 });
-          const origin = new URL(request.url).origin;
+            items.push({
+              id: line.id,
+              title: product.title,
+              quantity: line.quantity,
+              currency_id: "BRL",
+              unit_price: product.price,
+            });
+          }
+
+          const subtotal = items.reduce((sum, item) => sum + item.unit_price * item.quantity, 0);
+          if (subtotal < 299) {
+            items.push({ id: "frete", title: "Frete", quantity: 1, currency_id: "BRL", unit_price: 19.9 });
+          }
+
+          const requestUrl = new URL(request.url);
           const reference = `ATH-${crypto.randomUUID()}`;
           const payload: Record<string, unknown> = {
-            items, external_reference: reference, payer: { email: body.email },
+            items,
+            payer: { email },
+            external_reference: reference,
             statement_descriptor: "ATHLEX",
+            metadata: { store: "ATHLEX", environment: "test" },
           };
-          if (!["localhost", "127.0.0.1"].includes(new URL(request.url).hostname)) {
+
+          if (!["localhost", "127.0.0.1"].includes(requestUrl.hostname)) {
             payload.back_urls = {
-              success: origin + "/?payment=success",
-              pending: origin + "/?payment=pending",
-              failure: origin + "/?payment=failure",
+              success: `${requestUrl.origin}/?payment=success`,
+              pending: `${requestUrl.origin}/?payment=pending`,
+              failure: `${requestUrl.origin}/?payment=failure`,
             };
             payload.auto_return = "approved";
           }
-          const mp = await fetch("https://api.mercadopago.com/checkout/preferences", {
+
+          const mpResponse = await fetch("https://api.mercadopago.com/checkout/preferences", {
             method: "POST",
-            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-Idempotency-Key": reference },
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+              "X-Idempotency-Key": reference,
+            },
             body: JSON.stringify(payload),
           });
-          const data = await mp.json();
-          if (!mp.ok) return Response.json({ error: "Falha ao criar checkout. Confira as credenciais de teste." }, { status: 502 });
-          const init_point = data.sandbox_init_point || data.init_point;
-          if (!init_point) return Response.json({ error: "Link de pagamento não retornado." }, { status: 502 });
-          return Response.json({ init_point, external_reference: reference });
-        } catch {
-          return Response.json({ error: "Não foi possível criar o checkout. Confira os dados e tente novamente." }, { status: 400 });
+          const result = await mpResponse.json();
+          if (!mpResponse.ok) {
+            console.error("Mercado Pago preference error", mpResponse.status, result?.message);
+            return Response.json(
+              { error: "O Mercado Pago recusou a criação do checkout. Confira as credenciais de teste." },
+              { status: 502 },
+            );
+          }
+
+          const initPoint = result.sandbox_init_point || result.init_point;
+          if (typeof initPoint !== "string" || !initPoint.startsWith("https://")) {
+            return Response.json({ error: "O Mercado Pago não retornou um link de pagamento válido." }, { status: 502 });
+          }
+          return Response.json({ init_point: initPoint, external_reference: reference });
+        } catch (error) {
+          console.error("Mercado Pago checkout creation failed", error);
+          return Response.json({ error: "Não foi possível iniciar o pagamento. Confira os dados e tente novamente." }, { status: 400 });
         }
       },
     },
