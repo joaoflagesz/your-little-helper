@@ -40,7 +40,6 @@ function AthlexStore(){
  const submitOrder=async(e:any)=>{
   e.preventDefault();
   if(paymentLoading)return;
-  if(discount>0){toast.error("Para testar o pagamento real, remova o cupom PRIMEIRACOMPRA por enquanto.");return}
   const form=e.currentTarget as HTMLFormElement;
   const data=new FormData(form);
   setPaymentLoading(true);
