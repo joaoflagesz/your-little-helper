@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/mercadopago/create-preference")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const token = typeof process !== "undefined" ? process.env.MERCADOPAGO_ACCESS_TOKEN : undefined;
+        const runtime = globalThis as typeof globalThis & { process?: { env?: Record<string, string | undefined> } };\n        const token = runtime.process?.env?.MERCADOPAGO_ACCESS_TOKEN;
         if (!token) {
           return Response.json(
             { error: "Configure MERCADOPAGO_ACCESS_TOKEN nas variáveis secretas do servidor." },
