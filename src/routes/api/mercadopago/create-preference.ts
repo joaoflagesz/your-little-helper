@@ -31,7 +31,7 @@ export const Route = createFileRoute("/api/mercadopago/create-preference")({
         }
 
         try {
-          const body = await request.json() as { items?: CartLine[]; email?: string };
+          const body = await request.json() as { items?: CartLine[]; email?: string; coupon?: string };
           const email = typeof body.email === "string" ? body.email.trim() : "";
           if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             return Response.json({ error: "Informe um e-mail válido." }, { status: 400 });
@@ -40,6 +40,8 @@ export const Route = createFileRoute("/api/mercadopago/create-preference")({
             return Response.json({ error: "A sacola está vazia ou contém itens demais." }, { status: 400 });
           }
 
+          const coupon = typeof body.coupon === "string" ? body.coupon.trim().toUpperCase() : "";
+          const hasCoupon = coupon === "PRIMEIRACOMPRA";
           const items = [];
           for (const line of body.items) {
             const product = catalog[line?.id];
@@ -51,12 +53,12 @@ export const Route = createFileRoute("/api/mercadopago/create-preference")({
               title: product.title,
               quantity: line.quantity,
               currency_id: "BRL",
-              unit_price: product.price,
+              unit_price: hasCoupon ? Math.round(product.price * 0.9 * 100) / 100 : product.price,
             });
           }
 
-          const subtotal = items.reduce((sum, item) => sum + item.unit_price * item.quantity, 0);
-          if (subtotal < 299) {
+          const originalSubtotal = body.items.reduce((sum, line) => sum + catalog[line.id].price * line.quantity, 0);
+          if (originalSubtotal < 299) {
             items.push({ id: "frete", title: "Frete", quantity: 1, currency_id: "BRL", unit_price: 19.9 });
           }
 
