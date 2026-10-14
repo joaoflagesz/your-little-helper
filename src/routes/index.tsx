@@ -23,8 +23,8 @@ const products:Product[]=[
 ];
 const money=(n:number)=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function AthlexStore(){
- const [cart,setCart]=useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("athlex-cart")||"[]")}catch{return[]}});
- const [wish,setWish]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem("athlex-wish")||"[]")}catch{return[]}});
+ const [cart,setCart]=useState<any[]>(()=>{if(typeof window==="undefined")return[];try{return JSON.parse(window.localStorage.getItem("athlex-cart")||"[]")}catch{return[]}});
+ const [wish,setWish]=useState<string[]>(()=>{if(typeof window==="undefined")return[];try{return JSON.parse(window.localStorage.getItem("athlex-wish")||"[]")}catch{return[]}});
  const [query,setQuery]=useState(""); const [category,setCategory]=useState("Todos"); const [sort,setSort]=useState("Destaques"); const [maxPrice,setMaxPrice]=useState(650);
  const [view,setView]=useState<"store"|"cart"|"wishlist"|"checkout"|"success">("store"); const [selected,setSelected]=useState<Product|null>(null); const [size,setSize]=useState(""); const [color,setColor]=useState(""); const [qty,setQty]=useState(1); const [coupon,setCoupon]=useState(""); const [discount,setDiscount]=useState(0); const [searchOpen,setSearchOpen]=useState(false); const [mobileMenu,setMobileMenu]=useState(false); const [order,setOrder]=useState("");
  useEffect(()=>{localStorage.setItem("athlex-cart",JSON.stringify(cart))},[cart]); useEffect(()=>{localStorage.setItem("athlex-wish",JSON.stringify(wish))},[wish]);
