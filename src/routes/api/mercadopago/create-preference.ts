@@ -4,17 +4,17 @@ type CatalogProduct = { title: string; price: number; stock: number };
 type CartLine = { id: string; quantity: number };
 
 const catalog: Record<string, CatalogProduct> = {
-  a1: { title: "Runner Velocity X", price: 429.9, stock: 18 },
-  a2: { title: "Camiseta Core Training", price: 119.9, stock: 34 },
+  a1: { title: "Nike Air Max Excee", price: 469.99, stock: 8 },
+  a2: { title: "Camiseta Nike Sportswear Dri-FIT Tech Essentials", price: 170.99, stock: 10 },
   a3: { title: "Jaqueta Wind Tech", price: 289.9, stock: 12 },
   a4: { title: "Calça Jogger Motion", price: 199.9, stock: 25 },
   a5: { title: "Hoodie Essential Heavy", price: 249.9, stock: 22 },
-  a6: { title: "Tênis Urban Court", price: 349.9, stock: 16 },
-  a7: { title: "Shorts Performance 2-in-1", price: 139.9, stock: 29 },
-  a8: { title: "Mochila Active 24L", price: 229.9, stock: 11 },
+  a6: { title: "Tênis Nike Court Vision Low", price: 399.99, stock: 7 },
+  a7: { title: "Shorts Nike Dri-FIT Masculino", price: 85.49, stock: 15 },
+  a8: { title: "Mochila Nike Brasilia 24L", price: 179.99, stock: 6 },
   a9: { title: "Regata Aero Dry", price: 89.9, stock: 31 },
   a10: { title: "Boné Everyday 6-Panel", price: 79.9, stock: 40 },
-  a11: { title: "Meia Sport Cushion 3-Pack", price: 59.9, stock: 55 },
+  a11: { title: "Meia Nike Everyday Cushioned", price: 89.99, stock: 20 },
   a12: { title: "Tênis Trail Terra", price: 489.9, stock: 9 },
 };
 
