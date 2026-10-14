@@ -30,3 +30,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables and payment secrets
+.env
+.env.*
+!.env.example
