@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 1,
+    "name": "Tênis Streetwear Classic Low White",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 499.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 2,
+    "name": "Tênis Streetwear Classic Low Black",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 499.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 3,
+    "name": "Tênis Runner Pro Air Max 90",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 699.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 4,
+    "name": "Tênis High Top Retro Jordan Style",
+    "category": "Calçados",
+    "subcategory": "Basquete",
+    "price": 899.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 5,
+    "name": "Tênis Skate Court Vulcanized",
+    "category": "Calçados",
+    "subcategory": "Skate",
+    "price": 349.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 6,
+    "name": "Chuteira Campo Pro Speed Trava",
+    "category": "Calçados",
+    "subcategory": "Futebol",
+    "price": 459.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 7,
+    "name": "Chuteira Society Precision Synthetic",
+    "category": "Calçados",
+    "subcategory": "Futebol",
+    "price": 389.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 8,
+    "name": "Chuteira Futsal Grip Non-Marking",
+    "category": "Calçados",
+    "subcategory": "Futebol",
+    "price": 329.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 9,
+    "name": "Tênis Performance Zoom Vapor",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 799.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 10,
+    "name": "Tênis Training Metcon Heavy Duty",
+    "category": "Calçados",
+    "subcategory": "Treino",
+    "price": 649.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 11,
+    "name": "Chinelo Slide Soft Comfort Black",
+    "category": "Calçados",
+    "subcategory": "Chinelos",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 12,
+    "name": "Chinelo Slide Adjustable Navy",
+    "category": "Calçados",
+    "subcategory": "Chinelos",
+    "price": 149.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 13,
+    "name": "Tênis Chunky Platform White",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 549.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 14,
+    "name": "Tênis Trail Running Off-Road",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 729.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 15,
+    "name": "Tênis Court Tennis All Surface",
+    "category": "Calçados",
+    "subcategory": "Tênis",
+    "price": 589.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 16,
+    "name": "Tênis Barefoot Free Flex",
+    "category": "Calçados",
+    "subcategory": "Treino",
+    "price": 429.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 17,
+    "name": "Sandália Sport Adventure Strap",
+    "category": "Calçados",
+    "subcategory": "Chinelos",
+    "price": 229.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 18,
+    "name": "Tênis Retro Runner 70s",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 399.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 19,
+    "name": "Tênis Slip-On Canvas Casual",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 259.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 20,
+    "name": "Tênis Basketball Pro Jump High",
+    "category": "Calçados",
+    "subcategory": "Basquete",
+    "price": 949.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 21,
+    "name": "Tênis Marathon Carbon Plate",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 1299.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 22,
+    "name": "Tênis Skate Pro Suede Black",
+    "category": "Calçados",
+    "subcategory": "Skate",
+    "price": 419.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 23,
+    "name": "Tênis Walking Ultra Foam",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 329.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 24,
+    "name": "Tênis High Top Leather Monochrome",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 599.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 25,
+    "name": "Chuteira Campo Elite Flyknit",
+    "category": "Calçados",
+    "subcategory": "Futebol",
+    "price": 899.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 26,
+    "name": "Tênis Air Cushion Reflective",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 619.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 27,
+    "name": "Tênis Cross-Training Stability",
+    "category": "Calçados",
+    "subcategory": "Treino",
+    "price": 539.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 28,
+    "name": "Chinelo Recovery Massage Slide",
+    "category": "Calçados",
+    "subcategory": "Chinelos",
+    "price": 179.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 29,
+    "name": "Tênis Skate Low Slip Gum Sole",
+    "category": "Calçados",
+    "subcategory": "Skate",
+    "price": 369.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 30,
+    "name": "Tênis Retro Mid Court 1985",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 679.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 31,
+    "name": "Tênis Light Cushion Speed Pro",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 489.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 32,
+    "name": "Tênis Indoor Volleyball Grip",
+    "category": "Calçados",
+    "subcategory": "Treino",
+    "price": 499.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 33,
+    "name": "Tênis Platform Chunky All-Black",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 529.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 34,
+    "name": "Chuteira Society Control Leather",
+    "category": "Calçados",
+    "subcategory": "Futebol",
+    "price": 429.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 35,
+    "name": "Tênis Running Waterproof Shield",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 849.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 36,
+    "name": "Tênis Basketball Low Cut Fast",
+    "category": "Calçados",
+    "subcategory": "Basquete",
+    "price": 749.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 37,
+    "name": "Tênis Vintage Suede Green",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 449.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 38,
+    "name": "Tênis Barefoot Minimalist Mesh",
+    "category": "Calçados",
+    "subcategory": "Treino",
+    "price": 389.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 39,
+    "name": "Chinelo Dual Density Comfort",
+    "category": "Calçados",
+    "subcategory": "Chinelos",
+    "price": 159.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 40,
+    "name": "Tênis High Top Canvas Print",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 319.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 41,
+    "name": "Tênis Trail Off-Road Gore-Tex",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 999.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 42,
+    "name": "Chuteira Futsal Leather Classic",
+    "category": "Calçados",
+    "subcategory": "Futebol",
+    "price": 359.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 43,
+    "name": "Tênis Gym Powerlifting Flat Sole",
+    "category": "Calçados",
+    "subcategory": "Treino",
+    "price": 579.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 44,
+    "name": "Tênis Court Clay Edition",
+    "category": "Calçados",
+    "subcategory": "Tênis",
+    "price": 629.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 45,
+    "name": "Tênis Future Tech Cyber Style",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 899.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 46,
+    "name": "Tênis Knit Breathable Light",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 399.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 47,
+    "name": "Chinelo Thong Leather Premium",
+    "category": "Calçados",
+    "subcategory": "Chinelos",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 48,
+    "name": "Tênis Skate High Boardfeel",
+    "category": "Calçados",
+    "subcategory": "Skate",
+    "price": 439.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 49,
+    "name": "Tênis Marathon Superlight",
+    "category": "Calçados",
+    "subcategory": "Corrida",
+    "price": 1149.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 50,
+    "name": "Tênis Classic Leather Triple Black",
+    "category": "Calçados",
+    "subcategory": "Lifestyle",
+    "price": 499.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 51,
+    "name": "Camiseta Dry-Fit Core Black",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 119.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 52,
+    "name": "Camiseta Dry-Fit Core White",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 119.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 53,
+    "name": "Camiseta Oversized Streetwear Graphic",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 159.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 54,
+    "name": "Moletom Canguru Hoodie Tech Grey",
+    "category": "Vestuário",
+    "subcategory": "Moletons",
+    "price": 349.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 55,
+    "name": "Moletom Gola Careca Essential Black",
+    "category": "Vestuário",
+    "subcategory": "Moletons",
+    "price": 289.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 56,
+    "name": "Jaqueta Corta-Vento Windrunner Waterproof",
+    "category": "Vestuário",
+    "subcategory": "Jaquetas",
+    "price": 399.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 57,
+    "name": "Regata Basquete Mesh Pro",
+    "category": "Vestuário",
+    "subcategory": "Regatas",
+    "price": 139.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 58,
+    "name": "Regata Treino Cavada Muscle Fit",
+    "category": "Vestuário",
+    "subcategory": "Regatas",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 59,
+    "name": "Camisa Polo Sport Classic Red",
+    "category": "Vestuário",
+    "subcategory": "Polos",
+    "price": 189.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 60,
+    "name": "Camisa Polo Tech Breathable Navy",
+    "category": "Vestuário",
+    "subcategory": "Polos",
+    "price": 219.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 61,
+    "name": "Top Esportivo Médio Suporte Black",
+    "category": "Vestuário",
+    "subcategory": "Tops",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 62,
+    "name": "Top Esportivo Alto Impacto Padded",
+    "category": "Vestuário",
+    "subcategory": "Tops",
+    "price": 169.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 63,
+    "name": "Shorts Corrida 2 em 1 Compressão",
+    "category": "Vestuário",
+    "subcategory": "Shorts",
+    "price": 179.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 64,
+    "name": "Shorts Treino Leve Dry-Fit",
+    "category": "Vestuário",
+    "subcategory": "Shorts",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 65,
+    "name": "Bermuda Basquete Oversized Retro",
+    "category": "Vestuário",
+    "subcategory": "Shorts",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 66,
+    "name": "Calça Jogger Moletom Heavyweight",
+    "category": "Vestuário",
+    "subcategory": "Calças",
+    "price": 279.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 67,
+    "name": "Calça Legging Alta Compressão Yoga",
+    "category": "Vestuário",
+    "subcategory": "Leggings",
+    "price": 219.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 68,
+    "name": "Calça Legging Seamless Seamless Fit",
+    "category": "Vestuário",
+    "subcategory": "Leggings",
+    "price": 249.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 69,
+    "name": "Calça Treino Futebol Tapered Leg",
+    "category": "Vestuário",
+    "subcategory": "Calças",
+    "price": 239.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 70,
+    "name": "Calça Cargo Utility Streetwear",
+    "category": "Vestuário",
+    "subcategory": "Calças",
+    "price": 329.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 71,
+    "name": "Camisa Oficial Seleção Futebol Torcedor",
+    "category": "Vestuário",
+    "subcategory": "Futebol",
+    "price": 349.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 72,
+    "name": "Camisa Oficial Clube Europeu Home",
+    "category": "Vestuário",
+    "subcategory": "Futebol",
+    "price": 349.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 73,
+    "name": "Camiseta Cropped Sporty Female",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 109.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 74,
+    "name": "Moletom Cropped Hoodie Pastel Pink",
+    "category": "Vestuário",
+    "subcategory": "Moletons",
+    "price": 269.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 75,
+    "name": "Jaqueta Puffer Isolamento Térmico",
+    "category": "Vestuário",
+    "subcategory": "Jaquetas",
+    "price": 599.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 76,
+    "name": "Colete Esportivo Corta-Vento Light",
+    "category": "Vestuário",
+    "subcategory": "Jaquetas",
+    "price": 259.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 77,
+    "name": "Shorts Saia Tênis Performance",
+    "category": "Vestuário",
+    "subcategory": "Saia-Shorts",
+    "price": 169.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 78,
+    "name": "Vestido Esportivo Casual Cotton",
+    "category": "Vestuário",
+    "subcategory": "Vestidos",
+    "price": 229.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 79,
+    "name": "Camiseta Manga Longa UV Shield 50+",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 159.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 80,
+    "name": "Camiseta Compressão Segunda Pele",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 139.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 81,
+    "name": "Moletom Zíper Inteiro Fleece Tech",
+    "category": "Vestuário",
+    "subcategory": "Moletons",
+    "price": 389.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 82,
+    "name": "Shorts Casual Chino Stretch",
+    "category": "Vestuário",
+    "subcategory": "Shorts",
+    "price": 189.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 83,
+    "name": "Shorts Praia Quick Dry Floral",
+    "category": "Vestuário",
+    "subcategory": "Shorts",
+    "price": 149.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 84,
+    "name": "Calça Parachute Oversized Y2K",
+    "category": "Vestuário",
+    "subcategory": "Calças",
+    "price": 359.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 85,
+    "name": "Maiô Natação Performance Chlor-Resist",
+    "category": "Vestuário",
+    "subcategory": "Natação",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 86,
+    "name": "Sunga Natação Box Classic",
+    "category": "Vestuário",
+    "subcategory": "Natação",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 87,
+    "name": "Camiseta Tie-Dye Street Art",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 149.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 88,
+    "name": "Jaqueta Bomber Satin Retro",
+    "category": "Vestuário",
+    "subcategory": "Jaquetas",
+    "price": 449.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 89,
+    "name": "Top Bralette Seamless Comfort",
+    "category": "Vestuário",
+    "subcategory": "Tops",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 90,
+    "name": "Calça Legging Flare Cós Alto",
+    "category": "Vestuário",
+    "subcategory": "Leggings",
+    "price": 239.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 91,
+    "name": "Camiseta Minimalist Embroidered Logo",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 92,
+    "name": "Regata Ribbed Fitted Female",
+    "category": "Vestuário",
+    "subcategory": "Regatas",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 93,
+    "name": "Moletom Tie-Dye Pastel Hoodie",
+    "category": "Vestuário",
+    "subcategory": "Moletons",
+    "price": 319.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 94,
+    "name": "Shorts Biker High Waist",
+    "category": "Vestuário",
+    "subcategory": "Shorts",
+    "price": 119.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 95,
+    "name": "Jaqueta Parka Waterproof Winter",
+    "category": "Vestuário",
+    "subcategory": "Jaquetas",
+    "price": 699.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 96,
+    "name": "Camisa Polo Stripe Vintage",
+    "category": "Vestuário",
+    "subcategory": "Polos",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 97,
+    "name": "Calça Track Pants Nylon Retro",
+    "category": "Vestuário",
+    "subcategory": "Calças",
+    "price": 289.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 98,
+    "name": "Camiseta Heavy Weight 260gsm",
+    "category": "Vestuário",
+    "subcategory": "Camisetas",
+    "price": 179.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 99,
+    "name": "Regata Cavas Profundas Gym",
+    "category": "Vestuário",
+    "subcategory": "Regatas",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 100,
+    "name": "Top One-Shoulder Trend",
+    "category": "Vestuário",
+    "subcategory": "Tops",
+    "price": 139.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 101,
+    "name": "Mochila Urban Everyday 25L Black",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 249.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 102,
+    "name": "Mochila Pro Athlete Gym Bag 40L",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 329.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 103,
+    "name": "Mala de Viagem Duffel Sport 50L",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 299.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 104,
+    "name": "Bolsa Crossbody Shoulder Bag Street",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 159.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 105,
+    "name": "Pochete Waist Pack Utility",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 106,
+    "name": "Bolsa Sacochila Cordeiro Gymsack",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 107,
+    "name": "Porta-Chuteira Waterproof Case",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 108,
+    "name": "Boné Aba Curva Snapback Classic",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 119.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 109,
+    "name": "Boné Aba Reta Strapback Street",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 139.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 110,
+    "name": "Boné Trucker Mesh Back Casual",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 109.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 111,
+    "name": "Viseira Running Dry Lightweight",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 112,
+    "name": "Gorro Beanie Knitted Winter",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 113,
+    "name": "Bucket Hat Reversível Street",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 149.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 114,
+    "name": "Kit 3 Pares Meia Cano Alto Cushion",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 115,
+    "name": "Kit 3 Pares Meia Soquete Invisível",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 59.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 116,
+    "name": "Meia de Compressão Corrida Longa",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 117,
+    "name": "Meião de Futebol Profissional Grip",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 49.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 118,
+    "name": "Garrafa Térmica Inox 750ml Vacuum",
+    "category": "Acessórios",
+    "subcategory": "Garrafas",
+    "price": 149.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 119,
+    "name": "Squeeze Plastico Ergocup 1L",
+    "category": "Acessórios",
+    "subcategory": "Garrafas",
+    "price": 49.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 120,
+    "name": "Cinto de Corrida Porta-Celular Hydration",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 121,
+    "name": "Faixa de Cabelo Sweatband Kit 3x",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 122,
+    "name": "Munhequeira Acolchoada Par",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 49.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 123,
+    "name": "Mochila Notebook Tech Executive",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 399.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 124,
+    "name": "Mochila Hydration Pack 2L Trail",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 289.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 125,
+    "name": "Mala Rodinhas Travel Sport XL",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 699.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 126,
+    "name": "Bolsa Tote Canvas Everyday Female",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 179.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 127,
+    "name": "Pochete Peitoral Chest Bag Tactical",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 189.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 128,
+    "name": "Boné Aba Curva Reflective Night Run",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 129,
+    "name": "Gorro Beanie Ribbed Heavy",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 130,
+    "name": "Kit 3 Pares Meia Tie-Dye Trend",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 131,
+    "name": "Meia Pilates Antiderrapante",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 132,
+    "name": "Garrafa Squeeze Shaker Academia 500ml",
+    "category": "Acessórios",
+    "subcategory": "Garrafas",
+    "price": 59.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 133,
+    "name": "Óculos de Sol Esportivo UV Polarizado",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 229.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 134,
+    "name": "Luvas de Treino Gym Gripper",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 135,
+    "name": "Cinto Levantamento de Peso Couro",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 136,
+    "name": "Mochila Mini Backpack Nylon",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 137,
+    "name": "Bolsa Térmica Marmita Fitness",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 139.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 138,
+    "name": "Boné Flexfit Elastic Premium",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 149.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 139,
+    "name": "Kit 5 Pares Meia Ankle Low",
+    "category": "Acessórios",
+    "subcategory": "Meias",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 140,
+    "name": "Corda de Pular High Speed Bearing",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 141,
+    "name": "Toalha de Microfibra Secagem Rápida",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 142,
+    "name": "Mochila Skate Strap Carrier",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 319.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 143,
+    "name": "Nécessaire Sport Organizer",
+    "category": "Acessórios",
+    "subcategory": "Bolsas",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 144,
+    "name": "Boné Camuflado Outdoor Tactical",
+    "category": "Acessórios",
+    "subcategory": "Bonés",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 145,
+    "name": "Garrafa Infusora Frutas 800ml",
+    "category": "Acessórios",
+    "subcategory": "Garrafas",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 146,
+    "name": "Bandana Multifuncional Seamless",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 147,
+    "name": "Protetor Solar Esportivo Stick FPS 60",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 148,
+    "name": "Mochila Roll-Top Waterproof 30L",
+    "category": "Acessórios",
+    "subcategory": "Mochilas",
+    "price": 379.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 149,
+    "name": "Carteira Ripstop Slim RFID",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 150,
+    "name": "Chaveiro Lanyard Brand Strap",
+    "category": "Acessórios",
+    "subcategory": "Diversos",
+    "price": 29.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 151,
+    "name": "Bola de Futebol Campo Match Official",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 229.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 152,
+    "name": "Bola de Futebol Society Termocolada",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 189.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 153,
+    "name": "Bola de Futsal Max Control",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 179.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 154,
+    "name": "Bola de Basquete Outdoor Grip Size 7",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 199.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 155,
+    "name": "Bola de Vôlei Soft Touch Leather",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 169.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 156,
+    "name": "Caneleira Futebol Pro Anatomic",
+    "category": "Equipamentos",
+    "subcategory": "Proteção",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 157,
+    "name": "Luva de Goleiro Grip Latex 4mm",
+    "category": "Equipamentos",
+    "subcategory": "Proteção",
+    "price": 249.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 158,
+    "name": "Tapete de Yoga / Mat Antiderrapante 6mm",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 159.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 159,
+    "name": "Bloco de Yoga EVA Alta Densidade",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 49.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 160,
+    "name": "Kit Elastic Bands Mini Loops (5 intensidades)",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 161,
+    "name": "Super Band Elástico Extensor Forte",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 162,
+    "name": "Rolo de Liberação Miofascial Foam Roller",
+    "category": "Equipamentos",
+    "subcategory": "Recuperação",
+    "price": 129.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 163,
+    "name": "Pistola de Massagem Muscular Percussão",
+    "category": "Equipamentos",
+    "subcategory": "Recuperação",
+    "price": 499.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 164,
+    "name": "Bola de Basquete Indoor Composite Leather",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 329.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 165,
+    "name": "Bola de Beach Tennis Kit 3 Unidades",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 166,
+    "name": "Raquete Beach Tennis Carbono 3K",
+    "category": "Equipamentos",
+    "subcategory": "Raquetes",
+    "price": 699.9,
+    "featured": true,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 167,
+    "name": "Raquete Padel Fiber Glass",
+    "category": "Equipamentos",
+    "subcategory": "Raquetes",
+    "price": 549.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 168,
+    "name": "Corda de Pular Alumínio Speed Rope",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 169,
+    "name": "Kettlebell Emborrachado 10kg",
+    "category": "Equipamentos",
+    "subcategory": "Pesos",
+    "price": 189.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 170,
+    "name": "Par de Halteres Sextavados 5kg",
+    "category": "Equipamentos",
+    "subcategory": "Pesos",
+    "price": 159.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 171,
+    "name": "Joelheira Neoprene Compressão Par",
+    "category": "Equipamentos",
+    "subcategory": "Proteção",
+    "price": 119.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 172,
+    "name": "Tornozeleira Ajustável Neoprene",
+    "category": "Equipamentos",
+    "subcategory": "Proteção",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 173,
+    "name": "Cinta Modeladora / Abdominal Neoprene",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 174,
+    "name": "Escada de Agilidade Treino Funcional",
+    "category": "Equipamentos",
+    "subcategory": "Treino",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 175,
+    "name": "Kit Cones e Pratinhos Agilidade 10x",
+    "category": "Equipamentos",
+    "subcategory": "Treino",
+    "price": 59.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 176,
+    "name": "Prancha de Equilíbrio Balance Board",
+    "category": "Equipamentos",
+    "subcategory": "Treino",
+    "price": 219.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 177,
+    "name": "Bola Suíça Pilates / Yoga 65cm com Bomba",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 119.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 178,
+    "name": "Hand Grip Comutável com Contador",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 49.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 179,
+    "name": "Óculos de Natação Anti-Embaçante UV",
+    "category": "Equipamentos",
+    "subcategory": "Natação",
+    "price": 99.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 180,
+    "name": "Touca de Natação Silicone Pro",
+    "category": "Equipamentos",
+    "subcategory": "Natação",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 181,
+    "name": "Prancha de Natação EVA Training",
+    "category": "Equipamentos",
+    "subcategory": "Natação",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 182,
+    "name": "Palmar de Natação Hydro Power",
+    "category": "Equipamentos",
+    "subcategory": "Natação",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 183,
+    "name": "Capacete Ciclismo MTB Aero Light",
+    "category": "Equipamentos",
+    "subcategory": "Ciclismo",
+    "price": 259.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 184,
+    "name": "Luvas Ciclismo Dedo Curto Gel",
+    "category": "Equipamentos",
+    "subcategory": "Ciclismo",
+    "price": 79.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 185,
+    "name": "Luvas Boxe / Muay Thai 12oz Leather",
+    "category": "Equipamentos",
+    "subcategory": "Lutas",
+    "price": 289.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 186,
+    "name": "Bandagem Elástica Boxe 3 metros",
+    "category": "Equipamentos",
+    "subcategory": "Lutas",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 187,
+    "name": "Protetor Bucal Moldável Silicone",
+    "category": "Equipamentos",
+    "subcategory": "Lutas",
+    "price": 29.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 188,
+    "name": "Bola de Futebol Americano Wilson Style",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 219.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 189,
+    "name": "Bola de Rugby Grip Rubber",
+    "category": "Equipamentos",
+    "subcategory": "Bolas",
+    "price": 189.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 190,
+    "name": "Kit Snorkel e Máscara Mergulho",
+    "category": "Equipamentos",
+    "subcategory": "Natação",
+    "price": 179.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 191,
+    "name": "Bola Lacrosse Massagem Rígida",
+    "category": "Equipamentos",
+    "subcategory": "Recuperação",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 192,
+    "name": "AbMat Almofada Suporte Abdominal",
+    "category": "Equipamentos",
+    "subcategory": "Fitness",
+    "price": 89.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 193,
+    "name": "Anilhas Olímpicas 5kg Par Rubber",
+    "category": "Equipamentos",
+    "subcategory": "Pesos",
+    "price": 229.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 194,
+    "name": "Fita de Treino Suspenso Tipo TRX",
+    "category": "Equipamentos",
+    "subcategory": "Treino",
+    "price": 169.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 195,
+    "name": "Bomba de Encher Bola com Agulhas",
+    "category": "Equipamentos",
+    "subcategory": "Acessórios",
+    "price": 39.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 196,
+    "name": "Rede de Vôlei Portátil Official Size",
+    "category": "Equipamentos",
+    "subcategory": "Redes",
+    "price": 249.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 197,
+    "name": "Rede de Beach Tennis Oficial",
+    "category": "Equipamentos",
+    "subcategory": "Redes",
+    "price": 299.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 198,
+    "name": "Overgrip para Raquetes Kit 3 Unidades",
+    "category": "Equipamentos",
+    "subcategory": "Raquetes",
+    "price": 49.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 199,
+    "name": "Saco de Pancadas 120cm Unfilled",
+    "category": "Equipamentos",
+    "subcategory": "Lutas",
+    "price": 199.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  },
+  {
+    "id": 200,
+    "name": "Cronômetro Digital Esportivo Pro",
+    "category": "Equipamentos",
+    "subcategory": "Acessórios",
+    "price": 69.9,
+    "featured": false,
+    "image_url": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+  }
+]
