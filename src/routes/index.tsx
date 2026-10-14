@@ -13,7 +13,7 @@ const products:Product[]=mockCatalog.map((item)=>({
  name:item.name,
  category:item.category,
  price:item.price,
- oldPrice:Math.round(item.price*1.15*100)/100,
+ oldPrice:item.featured?Math.round(item.price*1.15*100)/100:item.price,
  description:`${item.name} — produto demonstrativo ATHLEX da categoria ${item.category}, linha ${item.subcategory}. Confira as opções e detalhes antes de comprar.`,
  rating:item.featured?4.9:4.6,
  reviews:(item.id*17)%173+12,
