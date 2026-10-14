@@ -1,40 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
+import mockCatalog from "../../../data/products.json";
 
 type CatalogProduct = { title: string; price: number; stock: number };
 type CartLine = { id: string; quantity: number };
 
-const catalog: Record<string, CatalogProduct> = {
-  a1: { title: "Nike Air Max Excee", price: 469.99, stock: 8 },
-  a2: { title: "Camiseta Nike Sportswear Dri-FIT Tech Essentials", price: 170.99, stock: 10 },
-  a3: { title: "Jaqueta Wind Tech", price: 289.9, stock: 12 },
-  a4: { title: "Calça Jogger Motion", price: 199.9, stock: 25 },
-  a5: { title: "Hoodie Essential Heavy", price: 249.9, stock: 22 },
-  a6: { title: "Tênis Nike Court Vision Low", price: 399.99, stock: 7 },
-  a7: { title: "Shorts Nike Dri-FIT Masculino", price: 85.49, stock: 15 },
-  a8: { title: "Mochila Nike Brasilia 24L", price: 179.99, stock: 6 },
-  a9: { title: "Regata Aero Dry", price: 89.9, stock: 31 },
-  a10: { title: "Boné Everyday 6-Panel", price: 79.9, stock: 40 },
-  a11: { title: "Meia Nike Everyday Cushioned", price: 89.99, stock: 20 },
-  a12: { title: "Tênis Trail Terra", price: 489.9, stock: 9 },
-  a13: { title: "Tênis Sprint Core", price: 329.9, stock: 12 },
-  a14: { title: "Tênis Urban Street", price: 279.9, stock: 10 },
-  a15: { title: "Tênis Run Velocity", price: 449.9, stock: 8 },
-  a16: { title: "Tênis Court Minimal", price: 359.9, stock: 11 },
-  a17: { title: "Camiseta Oversized Core", price: 99.9, stock: 30 },
-  a18: { title: "Camiseta Essential Cotton", price: 79.9, stock: 35 },
-  a19: { title: "Calça Cargo Utility", price: 219.9, stock: 14 },
-  a20: { title: "Calça Training Flex", price: 189.9, stock: 18 },
-  a21: { title: "Jaqueta Urban Shell", price: 319.9, stock: 9 },
-  a22: { title: "Moletom Zip Essential", price: 229.9, stock: 17 },
-  a23: { title: "Shorts Training Flex", price: 89.9, stock: 24 },
-  a24: { title: "Regata Performance", price: 69.9, stock: 20 },
-  a25: { title: "Mochila Urban 20L", price: 149.9, stock: 16 },
-  a26: { title: "Boné Sport Classic", price: 69.9, stock: 22 },
-  a27: { title: "Bolsa Gym Duffel", price: 159.9, stock: 12 },
-  a28: { title: "Garrafa Térmica Steel", price: 59.9, stock: 40 },
-  a29: { title: "Meia Sport Crew 3 Pares", price: 49.9, stock: 28 },
-  a30: { title: "Shoulder Bag Street", price: 89.9, stock: 13 },
-};
+const catalog: Record<string, CatalogProduct> = Object.fromEntries(
+  mockCatalog.map((item) => [
+    String(item.id),
+    { title: item.name, price: item.price, stock: 20 + (item.id % 30) },
+  ]),
+);
 
 export const Route = createFileRoute("/api/mercadopago/create-preference")({
   server: {
