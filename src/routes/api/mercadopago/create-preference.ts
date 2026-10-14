@@ -57,7 +57,7 @@ export const Route = createFileRoute("/api/mercadopago/create-preference")({
             });
           }
 
-          const originalSubtotal = body.items.reduce((sum, line) => sum + catalog[line.id].price * line.quantity, 0);
+          const originalSubtotal = body.items.reduce((sum, line) => sum + catalog[line.id]!.price * line.quantity, 0);
           if (originalSubtotal < 299) {
             items.push({ id: "frete", title: "Frete", quantity: 1, currency_id: "BRL", unit_price: 19.9 });
           }
