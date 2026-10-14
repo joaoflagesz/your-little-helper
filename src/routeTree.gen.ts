@@ -4,6 +4,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LancamentosRouteImport } from './routes/lancamentos'
+import { Route as RoupasRouteImport } from './routes/roupas'
+import { Route as CalcadosRouteImport } from './routes/calcados'
+import { Route as AcessoriosRouteImport } from './routes/acessorios'
+import { Route as OfertasRouteImport } from './routes/ofertas'
+import { Route as EquipamentosRouteImport } from './routes/equipamentos'
 import { Route as ProductIdRouteImport } from './routes/product/$id'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -20,6 +26,12 @@ import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 
 const IndexRoute = IndexRouteImport.update({ id: '/', path: '/', getParentRoute: () => rootRouteImport } as any)
+const LancamentosRoute = LancamentosRouteImport.update({ id: '/lancamentos', path: '/lancamentos', getParentRoute: () => rootRouteImport } as any)
+const RoupasRoute = RoupasRouteImport.update({ id: '/roupas', path: '/roupas', getParentRoute: () => rootRouteImport } as any)
+const CalcadosRoute = CalcadosRouteImport.update({ id: '/calcados', path: '/calcados', getParentRoute: () => rootRouteImport } as any)
+const AcessoriosRoute = AcessoriosRouteImport.update({ id: '/acessorios', path: '/acessorios', getParentRoute: () => rootRouteImport } as any)
+const OfertasRoute = OfertasRouteImport.update({ id: '/ofertas', path: '/ofertas', getParentRoute: () => rootRouteImport } as any)
+const EquipamentosRoute = EquipamentosRouteImport.update({ id: '/equipamentos', path: '/equipamentos', getParentRoute: () => rootRouteImport } as any)
 const ProductIdRoute = ProductIdRouteImport.update({ id: '/product/$id', path: '/product/$id', getParentRoute: () => rootRouteImport } as any)
 const CartRoute = CartRouteImport.update({ id: '/cart', path: '/cart', getParentRoute: () => rootRouteImport } as any)
 const CheckoutRoute = CheckoutRouteImport.update({ id: '/checkout', path: '/checkout', getParentRoute: () => rootRouteImport } as any)
@@ -37,6 +49,12 @@ const AdminSettingsRoute = AdminSettingsRouteImport.update({ id: '/settings', pa
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/lancamentos': typeof LancamentosRoute
+  '/roupas': typeof RoupasRoute
+  '/calcados': typeof CalcadosRoute
+  '/acessorios': typeof AcessoriosRoute
+  '/ofertas': typeof OfertasRoute
+  '/equipamentos': typeof EquipamentosRoute
   '/product/$id': typeof ProductIdRoute
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
@@ -58,11 +76,17 @@ export interface FileRouteTypes {
   fullPaths: keyof FileRoutesByFullPath
   fileRoutesByTo: FileRoutesByTo
   to: keyof FileRoutesByTo
-  id: '__root__' | '/' | '/product/$id' | '/cart' | '/checkout' | '/admin' | '/login' | '/dashboard' | '/orders' | '/products' | '/new' | '/$id' | '/stock' | '/categories' | '/settings'
+  id: '__root__' | '/' | '/lancamentos' | '/roupas' | '/calcados' | '/acessorios' | '/ofertas' | '/equipamentos' | '/product/$id' | '/cart' | '/checkout' | '/admin' | '/login' | '/dashboard' | '/orders' | '/products' | '/new' | '/$id' | '/stock' | '/categories' | '/settings'
   fileRoutesById: Record<string, any>
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LancamentosRoute: typeof LancamentosRoute
+  RoupasRoute: typeof RoupasRoute
+  CalcadosRoute: typeof CalcadosRoute
+  AcessoriosRoute: typeof AcessoriosRoute
+  OfertasRoute: typeof OfertasRoute
+  EquipamentosRoute: typeof EquipamentosRoute
   ProductIdRoute: typeof ProductIdRoute
   AdminRoute: typeof AdminRoute
 }
@@ -84,6 +108,12 @@ export interface AdminProductsRouteChildren {
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/': { id: '/'; path: '/'; fullPath: '/'; preLoaderRoute: typeof IndexRouteImport; parentRoute: typeof rootRouteImport }
+    '/lancamentos': { id: '/lancamentos'; path: '/lancamentos'; fullPath: '/lancamentos'; preLoaderRoute: typeof LancamentosRouteImport; parentRoute: typeof rootRouteImport }
+    '/roupas': { id: '/roupas'; path: '/roupas'; fullPath: '/roupas'; preLoaderRoute: typeof RoupasRouteImport; parentRoute: typeof rootRouteImport }
+    '/calcados': { id: '/calcados'; path: '/calcados'; fullPath: '/calcados'; preLoaderRoute: typeof CalcadosRouteImport; parentRoute: typeof rootRouteImport }
+    '/acessorios': { id: '/acessorios'; path: '/acessorios'; fullPath: '/acessorios'; preLoaderRoute: typeof AcessoriosRouteImport; parentRoute: typeof rootRouteImport }
+    '/ofertas': { id: '/ofertas'; path: '/ofertas'; fullPath: '/ofertas'; preLoaderRoute: typeof OfertasRouteImport; parentRoute: typeof rootRouteImport }
+    '/equipamentos': { id: '/equipamentos'; path: '/equipamentos'; fullPath: '/equipamentos'; preLoaderRoute: typeof EquipamentosRouteImport; parentRoute: typeof rootRouteImport }
     '/product/$id': { id: '/product/$id'; path: '/product/$id'; fullPath: '/product/$id'; preLoaderRoute: typeof ProductIdRouteImport; parentRoute: typeof rootRouteImport }
     '/cart': { id: '/cart'; path: '/cart'; fullPath: '/cart'; preLoaderRoute: typeof CartRouteImport; parentRoute: typeof rootRouteImport }
     '/checkout': { id: '/checkout'; path: '/checkout'; fullPath: '/checkout'; preLoaderRoute: typeof CheckoutRouteImport; parentRoute: typeof rootRouteImport }
@@ -116,6 +146,12 @@ const adminChildren: AdminRouteChildren = {
 }
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute,
+  LancamentosRoute,
+  RoupasRoute,
+  CalcadosRoute,
+  AcessoriosRoute,
+  OfertasRoute,
+  EquipamentosRoute,
   ProductIdRoute,
   CartRoute,
   CheckoutRoute,
