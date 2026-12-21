@@ -15,20 +15,11 @@ export async function requireAdmin() {
   if(!data.user||!(await isAdmin()))throw new Error("ADMIN_REQUIRED");
   return data.user;
 }
-async function seedDemoProducts(count:number) {
-  const demo=Array.from({length:count},(_,i)=>({title:"teste",description:"teste",price:100+i*10,category:(["clothes","shoes","accessories"] as const)[i%3],status:"active" as const}));
-  const {data:products,error}=await supabase.from("products").insert(demo).select();
-  if(error)throw error;
-  const rows=(products??[]).map((p:any)=>({product_id:p.id,size:"teste",stock_quantity:10}));
-  if(rows.length){const {error:variantError}=await supabase.from("product_variants").insert(rows);if(variantError)throw variantError;}
-}
 export async function getAdminProducts() {
   await requireAdmin();
   const {data,error}=await supabase.from("products").select("*, product_variants(*), product_images(*)").order("created_at",{ascending:false});
   if(error)throw error;
-  let products=(data??[]).map(normalizeProduct);
-  if(products.length<12){await seedDemoProducts(12-products.length);const {data:seeded,error:seedError}=await supabase.from("products").select("*, product_variants(*), product_images(*)").order("created_at",{ascending:false});if(seedError)throw seedError;products=(seeded??[]).map(normalizeProduct);}
-  return products;
+  return (data??[]).map(normalizeProduct);
 }
 export async function getAdminProduct(id:string) {
   await requireAdmin();

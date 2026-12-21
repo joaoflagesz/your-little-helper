@@ -1,85 +1,98 @@
-import { useEffect, useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { Search, Heart, ShoppingBag, Menu, X, Plus, Minus, ArrowUpRight, SlidersHorizontal, Check, Truck, RotateCcw, ShieldCheck, Star } from "lucide-react";
-import { toast } from "sonner";
-import mockCatalog from "../data/products.json";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Search, SlidersHorizontal, Truck, ShieldCheck, RotateCcw } from "lucide-react";
+import { StoreHeader } from "@/components/store-shell";
+import { getActiveProducts, primaryImage } from "@/lib/data";
+import { categoryLabels, type Product } from "@/lib/types";
 
-export const Route = createFileRoute("/")({ component: AthlexStore });
+export const Route = createFileRoute("/")({ component: () => <AthlexStore /> });
 
-type Product = { id:string; name:string; category:string; subcategory:string; price:number; oldPrice:number; description:string; rating:number; reviews:number; images:string[]; colors:{name:string;hex:string}[]; sizes:string[]; stock:number; badge:string };
-const photo=(id:string)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=85`;
-const products:Product[]=mockCatalog.map((item)=>({
- id:String(item.id),
- name:item.name,
- category:item.category,
- subcategory:item.subcategory,
- price:item.price,
- oldPrice:item.featured?Math.round(item.price*1.15*100)/100:item.price,
- description:`${item.name} — produto demonstrativo ATHLEX da categoria ${item.category}, linha ${item.subcategory}. Confira as opções e detalhes antes de comprar.`,
- rating:item.featured?4.9:4.6,
- reviews:(item.id*17)%173+12,
- images:[item.image_url],
- colors:[{name:"Preto",hex:"#111111"},{name:"Branco",hex:"#f4f4f4"}],
- sizes:item.category==="Calçados"?["38","39","40","41","42","43","44"]:item.category==="Vestuário"?["P","M","G","GG","XGG"]:["Único"],
- stock:20+(item.id%30),
- badge:item.featured?"Lançamento":""
-}));
-const money=(n:number)=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-export function AthlexStore({initialCategory="Todos"}:{initialCategory?:string}){
- const [cart,setCart]=useState<any[]>(()=>{if(typeof window==="undefined")return[];try{return JSON.parse(window.localStorage.getItem("athlex-cart")||"[]")}catch{return[]}});
- const [wish,setWish]=useState<string[]>(()=>{if(typeof window==="undefined")return[];try{return JSON.parse(window.localStorage.getItem("athlex-wish")||"[]")}catch{return[]}});
- const [query,setQuery]=useState(""); const [category,setCategory]=useState(initialCategory); const [sort,setSort]=useState("Destaques"); const [minPrice,setMinPrice]=useState(0); const [maxPrice,setMaxPrice]=useState(1500);
- const [view,setView]=useState<"store"|"cart"|"wishlist"|"checkout"|"success">("store"); const [selected,setSelected]=useState<Product|null>(null); const [size,setSize]=useState(""); const [color,setColor]=useState(""); const [qty,setQty]=useState(1); const [coupon,setCoupon]=useState(""); const [discount,setDiscount]=useState(0); const [searchOpen,setSearchOpen]=useState(false); const [mobileMenu,setMobileMenu]=useState(false); const [order,setOrder]=useState("");
- useEffect(()=>{localStorage.setItem("athlex-cart",JSON.stringify(cart))},[cart]); useEffect(()=>{localStorage.setItem("athlex-wish",JSON.stringify(wish))},[wish]);
- const filtered=useMemo(()=>products.filter(p=>(category==="Todos"||category==="Ofertas"?(category==="Todos"||p.oldPrice>p.price):category==="Lançamentos"?p.badge==="Lançamento":(p.category===category||(category==="Vestuário"&&p.category==="Vestuário")))&&p.name.toLowerCase().includes(query.toLowerCase())&&p.price>=minPrice&&p.price<=maxPrice).sort((a,b)=>sort==="Menor preço"?a.price-b.price:sort==="Maior preço"?b.price-a.price:sort==="Melhor avaliados"?b.rating-a.rating:0),[category,query,sort,minPrice,maxPrice]);
- const subtotal=cart.reduce((s,i)=>s+i.product.price*i.quantity,0); const shipping=subtotal>=299||subtotal===0?0:19.9; const total=Math.max(0,subtotal-discount+shipping); const count=cart.reduce((s,i)=>s+i.quantity,0);
- const add=(p:Product,s:string,c:string,q=1)=>{setCart(old=>{const found=old.find(i=>i.product.id===p.id&&i.size===s&&i.color===c);return found?old.map(i=>i===found?{...i,quantity:i.quantity+q}:{...i}):[...old,{product:p,size:s,color:c,quantity:q}]});toast.success("Produto adicionado à sacola");};
- const openProduct=(p:Product)=>{setSelected(p);setSize("");setColor(p.colors[0]?.name||"");setQty(1)};
- const buySelected=(now=false)=>{if(!selected)return;if(!size){toast.error("Selecione um tamanho antes de continuar");return}add(selected,size,color,qty);setSelected(null);if(now)setView("cart")};
- const toggleWish=(id:string)=>{setWish(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];toast.success(next.includes(id)?"Adicionado aos favoritos":"Removido dos favoritos");return next})};
- const applyCoupon=()=>{if(coupon.trim().toUpperCase()==="PRIMEIRACOMPRA"&&subtotal>0){setDiscount(subtotal*.1);toast.success("Cupom aplicado: 10% OFF")}else{setDiscount(0);toast.error("Cupom inválido ou sacola vazia")}};
- const checkout=()=>{if(!cart.length){toast.error("Sua sacola está vazia");return}setView("checkout")};
- const [paymentLoading,setPaymentLoading]=useState(false);
- const submitOrder=async(e:any)=>{
-  e.preventDefault();
-  if(paymentLoading)return;
-  const form=e.currentTarget as HTMLFormElement;
-  const data=new FormData(form);
-  setPaymentLoading(true);
-  try{
-   const response=await fetch("/api/mercadopago/create-preference",{
-    method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-     items:cart.map(i=>({id:i.product.id,quantity:i.quantity,size:i.size,color:i.color})),
-     email:String(data.get("email")||"").trim(),
-     coupon:coupon.trim().toUpperCase()
-    })
-   });
-   const result=await response.json();
-   if(!response.ok||!result.init_point)throw new Error(result.error||"Não foi possível iniciar o pagamento.");
-   window.location.assign(result.init_point);
-  }catch(error){
-   toast.error(error instanceof Error?error.message:"Falha ao conectar ao Mercado Pago.");
-   setPaymentLoading(false);
-  }
- };
- const image=(p:Product)=>p.images[0];
- const navigateCategory=(c:string)=>{const paths:Record<string,string>={"Todos":"/","Lançamentos":"/lancamentos","Roupas":"/roupas","Vestuário":"/roupas","Calçados":"/calcados","Acessórios":"/acessorios","Equipamentos":"/equipamentos","Ofertas":"/ofertas"};window.location.href=paths[c]||"/"};
- return <div className="athlex">
- <div className="announcement">FRETE GRÁTIS A PARTIR DE R$ 299 · TROCA FÁCIL EM ATÉ 30 DIAS</div>
- <header className="ath-header"><button className="icon-btn mobile-only" onClick={()=>setMobileMenu(!mobileMenu)} aria-label="Abrir menu"><Menu/></button><button className="brand" onClick={()=>{setView("store");setCategory("Todos")}}>ATHLEX<span>.</span></button><nav className={mobileMenu?"nav nav-open":"nav"}>{["Lançamentos","Calçados","Vestuário","Acessórios","Equipamentos","Ofertas"].map(c=><button key={c} onClick={()=>{setMobileMenu(false);navigateCategory(c)}}>{c}</button>)}</nav><div className="head-actions"><div className="searchbox"><Search size={18}/><input placeholder="Buscar produtos" value={query} onFocus={()=>setSearchOpen(true)} onChange={e=>{setQuery(e.target.value);setSearchOpen(true)}} onKeyDown={e=>{if(e.key==="Enter"){setView("store");setSearchOpen(false)}}}/>{searchOpen&&query&&<div className="search-results">{products.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())).slice(0,4).map(p=><button key={p.id} onClick={()=>{openProduct(p);setSearchOpen(false)}}><img src={image(p)}/><span>{p.name}<small>{money(p.price)}</small></span></button>)}{!products.some(p=>p.name.toLowerCase().includes(query.toLowerCase()))&&<p>Nenhum produto encontrado</p>}</div>}</div><button className="icon-btn" onClick={()=>setView("wishlist")} aria-label="Favoritos"><Heart/><i>{wish.length}</i></button><button className="icon-btn" onClick={()=>setView("cart")} aria-label="Sacola"><ShoppingBag/><i>{count}</i></button></div></header>
- {view==="store"&&<>{category==="Todos"&&<><section className="hero"><img src={photo("photo-1538805060514-97d9cc17730c")}/><div className="hero-shade"/><div className="hero-copy"><span>PERFORMANCE MEETS EVERYDAY</span><h1>SUPERE<br/>SEUS LIMITES.</h1><p>Equipamento para quem não espera o momento perfeito. Crie o seu.</p><button className="btn btn-light" onClick={()=>navigateCategory("Lançamentos")}>COMPRAR LANÇAMENTOS <ArrowUpRight size={18}/></button></div><div className="hero-index">01 — 03 <span>•</span> NOVA TEMPORADA</div></section>
- <section className="category-strip"><button onClick={()=>navigateCategory("Calçados")}><img src={photo("photo-1542291026-7eec264c27ff")}/><span>TÊNIS <ArrowUpRight size={16}/></span></button><button onClick={()=>navigateCategory("Vestuário")}><img src={photo("photo-1556821840-3a63f95609a7")}/><span>ROUPAS <ArrowUpRight size={16}/></span></button><button onClick={()=>navigateCategory("Acessórios")}><img src={photo("photo-1553062407-98eeb64c6a62")}/><span>ACESSÓRIOS <ArrowUpRight size={16}/></span></button></section></>}{category!=="Todos"&&<section className="category-hero"><div className="category-hero-copy"><span className="eyebrow">ATHLEX / COLEÇÃO 2026</span><h1>{category==="Lançamentos"?"NOVIDADES QUE MOVEM.":category==="Calçados"?"PASSE À FRENTE.":category==="Vestuário"?"VISTA SUA EVOLUÇÃO.":category==="Acessórios"?"OS DETALHES IMPORTAM.":"OFERTAS PARA IR ALÉM."}</h1><p>{category==="Lançamentos"?"Conheça as últimas peças que chegaram à ATHLEX.":category==="Calçados"?"Tênis e essenciais para acompanhar cada passo do seu ritmo.":category==="Vestuário"?"Camadas, básicos e peças técnicas para a sua rotina.":category==="Acessórios"?"Funcionalidade e estilo nos detalhes que fazem diferença.":"Condições especiais em peças selecionadas."}</p><span className="category-count">{filtered.length} PRODUTOS DISPONÍVEIS</span></div><div className="category-hero-image"><img src={photo(category==="Calçados"?"photo-1542291026-7eec264c27ff":category==="Vestuário"?"photo-1556821840-3a63f95609a7":category==="Acessórios"?"photo-1553062407-98eeb64c6a62":"photo-1517836357463-d25dfeac3438")}/></div></section>}
- <section id="shop" className="shop-section"><div className="section-heading"><div><span className="eyebrow">FEITO PARA IR ALÉM</span><h2>{category==="Todos"?"Escolha seu próximo nível":category}</h2><p>Design funcional. Conforto sem concessões.</p></div><div className="sort-wrap"><SlidersHorizontal size={17}/><select value={sort} onChange={e=>setSort(e.target.value)}><option>Destaques</option><option>Menor preço</option><option>Maior preço</option><option>Melhor avaliados</option></select></div></div>
- <div className="shop-layout"><aside className="filters"><h3>FILTROS</h3><div className="filter-block"><b>Categoria</b>{["Todos","Lançamentos","Calçados","Vestuário","Acessórios","Equipamentos","Ofertas"].map(c=><button className={category===c?"filter-active":""} key={c} onClick={()=>navigateCategory(c)}>{c}<span>{c==="Todos"?products.length:products.filter(p=>c==="Ofertas"?p.oldPrice>p.price:c==="Lançamentos"?p.badge==="Lançamento":p.category===c).length}</span></button>)}</div><div className="filter-block price-range"><b>Faixa de preço</b><label>De <strong>{money(minPrice)}</strong></label><input aria-label="Preço mínimo" type="range" min="0" max="1500" step="25" value={minPrice} onChange={e=>setMinPrice(Math.min(Number(e.target.value),maxPrice))}/><label>Até <strong>{money(maxPrice)}</strong></label><input aria-label="Preço máximo" type="range" min="0" max="1500" step="25" value={maxPrice} onChange={e=>setMaxPrice(Math.max(Number(e.target.value),minPrice))}/></div><button className="clear-filters" onClick={()=>{setCategory("Todos");setMinPrice(0);setMaxPrice(1500);setQuery("");setSort("Destaques")}}>Limpar filtros</button></aside>
- <div className="products-area"><div className="catalog-search"><Search size={17}/><input aria-label="Buscar produtos por nome" placeholder="Buscar produto pelo nome..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery("")}>Limpar</button>}</div><div className="results-line"><span>{filtered.length} produtos</span><span>ESSENCIAIS ATHLEX</span></div>{filtered.length?<div className="product-grid">{filtered.map(p=><article className="product-card" key={p.id}><div className="product-image" onClick={()=>openProduct(p)}><img src={image(p)} alt={p.name} loading="lazy"/>{p.badge&&<span className="product-badge">{p.badge}</span>}<button className={"wish-btn "+(wish.includes(p.id)?"is-wished":"")} aria-label="Favoritar" onClick={e=>{e.stopPropagation();toggleWish(p.id)}}><Heart size={18} fill={wish.includes(p.id)?"currentColor":"none"}/></button><button className="quick-add" onClick={e=>{e.stopPropagation();openProduct(p)}}>VER OPÇÕES <Plus size={15}/></button></div><div className="product-meta"><div><h3 onClick={()=>openProduct(p)}>{p.name}</h3><p>{p.category} · {p.subcategory}</p></div><div className="price">{money(p.price)}{p.oldPrice>p.price&&<del>{money(p.oldPrice)}</del>}</div></div><div className="rating"><Star size={13} fill="currentColor"/>{p.rating} <span>({p.reviews})</span></div><div className="swatches">{p.colors.map(c=><span key={c.name} title={c.name} style={{background:c.hex}}/>)}</div></article>)}</div>:<div className="empty-state"><h3>Nenhum produto encontrado</h3><p>Tente alterar os filtros ou a busca.</p><button className="btn btn-dark" onClick={()=>{setCategory("Todos");setMinPrice(0);setMaxPrice(1500);setQuery("")}}>Limpar filtros</button></div>}</div></div></section>
- <section className="editorial"><img src={photo("photo-1517836357463-d25dfeac3438")}/><div><span className="eyebrow">COLEÇÃO TRAINING / 026</span><h2>DISCIPLINA<br/>VIRA HÁBITO.</h2><p>Peças técnicas que acompanham o ritmo de quem está sempre evoluindo.</p><button className="btn btn-light" onClick={()=>navigateCategory("Vestuário")}>EXPLORAR COLEÇÃO <ArrowUpRight size={18}/></button></div></section>
- <section className="benefits"><div><Truck/><b>Frete grátis</b><span>Em compras acima de R$ 299</span></div><div><RotateCcw/><b>Troca descomplicada</b><span>Até 30 dias para trocar</span></div><div><ShieldCheck/><b>Compra segura</b><span>Seus dados protegidos</span></div></section></>}
- {view==="cart"&&<main className="page-shell"><button className="back-link" onClick={()=>setView("store")}>← Continuar comprando</button><h1 className="page-title">Sua sacola <span>({count} itens)</span></h1>{cart.length?<div className="cart-layout"><div className="cart-items">{cart.map((i,idx)=><div className="cart-item" key={i.product.id+i.size+i.color}><img src={image(i.product)}/><div className="cart-info"><h3>{i.product.name}</h3><p>{i.color} · Tamanho {i.size}</p><b>{money(i.product.price)}</b><div className="qty"><button onClick={()=>setCart(old=>old.map((x,j)=>j===idx?{...x,quantity:Math.max(1,x.quantity-1)}:x))}><Minus size={14}/></button><span>{i.quantity}</span><button onClick={()=>setCart(old=>old.map((x,j)=>j===idx?{...x,quantity:Math.min(i.product.stock,x.quantity+1)}:x))}><Plus size={14}/></button><button className="remove" onClick={()=>setCart(old=>old.filter((_,j)=>j!==idx))}>Remover</button></div></div><b>{money(i.product.price*i.quantity)}</b></div>)}</div><aside className="summary"><h2>Resumo do pedido</h2><div><span>Subtotal</span><span>{money(subtotal)}</span></div><div><span>Frete</span><span>{shipping===0?"Grátis":money(shipping)}</span></div>{discount>0&&<div><span>Desconto</span><span>−{money(discount)}</span></div>}<div className="coupon"><input placeholder="Código do cupom" value={coupon} onChange={e=>setCoupon(e.target.value)}/><button onClick={applyCoupon}>Aplicar</button></div><small>Use PRIMEIRACOMPRA para ganhar 10% OFF.</small><div className="summary-total"><b>Total</b><strong>{money(total)}</strong></div><button className="btn btn-orange full" onClick={checkout}>IR PARA O CHECKOUT <ArrowUpRight size={18}/></button><p className="secure-note"><ShieldCheck size={15}/> Checkout demonstrativo seguro</p></aside></div>:<div className="empty-state"><ShoppingBag size={36}/><h2>Sua sacola está vazia</h2><p>Encontre seus novos essenciais.</p><button className="btn btn-dark" onClick={()=>setView("store")}>EXPLORAR PRODUTOS</button></div>}</main>}
- {view==="wishlist"&&<main className="page-shell"><button className="back-link" onClick={()=>setView("store")}>← Voltar à loja</button><h1 className="page-title">Seus favoritos <span>({wish.length})</span></h1><div className="product-grid wishlist-grid">{products.filter(p=>wish.includes(p.id)).map(p=><article className="product-card" key={p.id}><div className="product-image" onClick={()=>openProduct(p)}><img src={image(p)}/><button className="wish-btn is-wished" onClick={()=>toggleWish(p.id)}><Heart fill="currentColor"/></button></div><div className="product-meta"><div><h3>{p.name}</h3><p>{p.category}</p></div><b>{money(p.price)}</b></div><button className="btn btn-dark full" onClick={()=>openProduct(p)}>ESCOLHER OPÇÕES</button></article>)}</div>{!wish.length&&<div className="empty-state"><Heart size={36}/><h2>Você ainda não salvou favoritos</h2><button className="btn btn-dark" onClick={()=>setView("store")}>DESCOBRIR PRODUTOS</button></div>}</main>}
- {view==="checkout"&&<main className="page-shell checkout-shell"><button className="back-link" onClick={()=>setView("cart")}>← Voltar à sacola</button><h1 className="page-title">Finalizar pedido</h1><div className="checkout-layout"><form className="checkout-form" onSubmit={submitOrder}><h2>1. Dados para entrega</h2><div className="form-grid"><label>Nome completo<input name="name" required minLength={3} placeholder="Seu nome"/></label><label>E-mail<input name="email" required type="email" placeholder="voce@email.com"/></label><label>CPF<input name="cpf" required minLength={11} placeholder="Somente números"/></label><label>Telefone<input name="phone" required minLength={10} placeholder="(00) 00000-0000"/></label><label className="span-two">Endereço<input name="address" required placeholder="Rua, avenida, número"/></label><label>CEP<input name="zip" required minLength={8} placeholder="00000-000"/></label><label>Cidade / Estado<input name="city" required placeholder="Cidade - UF"/></label></div><h2>2. Pagamento seguro</h2><p className="demo-notice">Você será redirecionado ao ambiente de testes do Mercado Pago para concluir o pagamento. Use uma conta e um cartão/usuário de teste do Mercado Pago.</p><div className="payment-option"><ShieldCheck size={22}/><span><b>Checkout Pro · Mercado Pago</b><small>Os meios de pagamento disponíveis serão exibidos pelo Mercado Pago.</small></span></div><button className="btn btn-orange full" type="submit" disabled={paymentLoading}>{paymentLoading?"CONECTANDO AO MERCADO PAGO…":"IR PARA O MERCADO PAGO · "+money(total)} <ArrowUpRight size={18}/></button></form><aside className="summary"><h2>Seu pedido</h2>{cart.map(i=><div key={i.product.id+i.size}><span>{i.quantity}× {i.product.name}</span><span>{money(i.product.price*i.quantity)}</span></div>)}<div><span>Frete</span><span>{shipping===0?"Grátis":money(shipping)}</span></div><div className="summary-total"><b>Total</b><strong>{money(total)}</strong></div></aside></div></main>}
- {view==="success"&&<main className="success-page"><div className="success-mark"><Check size={34}/></div><span className="eyebrow">PEDIDO REGISTRADO · MODO DEMONSTRAÇÃO</span><h1>Valeu por escolher<br/>ATHLEX.</h1><p>Seu pedido de demonstração foi criado. Nenhum pagamento foi realizado.</p><div className="order-number">Número do pedido <b>{order}</b></div><button className="btn btn-dark" onClick={()=>setView("store")}>VOLTAR ÀS COMPRAS <ArrowUpRight size={18}/></button></main>}
- <footer className="ath-footer"><div className="footer-top"><div><button className="brand brand-footer" onClick={()=>setView("store")}>ATHLEX<span>.</span></button><p>Movimento é a sua vantagem.</p></div><div><b>EXPLORE</b><button onClick={()=>navigateCategory("Lançamentos")}>Lançamentos</button><button onClick={()=>navigateCategory("Roupas")}>Vestuário</button><button onClick={()=>navigateCategory("Calçados")}>Calçados</button></div><div><b>AJUDA</b><a href="mailto:suporte@athlex.example">Fale conosco</a><button onClick={()=>toast.info("Guia de tamanhos: consulte as opções em cada produto.")}>Guia de tamanhos</button><button onClick={()=>toast.info("Trocas demonstrativas em até 30 dias.")}>Trocas e devoluções</button></div><div><b>RECEBA NOVIDADES</b><p>Novas coleções, direto no seu e-mail.</p><form className="newsletter" onSubmit={e=>{e.preventDefault();toast.success("Inscrição demonstrativa realizada!")}}><input type="email" required placeholder="Seu melhor e-mail"/><button aria-label="Inscrever"><ArrowUpRight/></button></form></div></div><div className="footer-bottom"><span>© 2026 ATHLEX. Todos os direitos reservados.</span><span>EXPERIÊNCIA DE LOJA DEMONSTRATIVA</span></div></footer>
- {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><section className="product-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setSelected(null)}><X/></button><div className="modal-gallery"><img src={image(selected)} alt={selected.name}/><div>{selected.images.slice(1,4).map((im,i)=><img key={im+i} src={im} alt={selected.name}/>)}</div></div><div className="modal-details"><span className="eyebrow">{selected.category.toUpperCase()} / {selected.subcategory.toUpperCase()}</span><h2>{selected.name}</h2><div className="modal-rating"><Star fill="currentColor" size={15}/> {selected.rating} <span>({selected.reviews} avaliações)</span></div><div className="modal-price">{money(selected.price)} <del>{money(selected.oldPrice)}</del></div><p>{selected.description}</p><div className="option-title">COR: <b>{color}</b></div><div className="color-options">{selected.colors.map(c=><button key={c.name} className={color===c.name?"color-selected":""} title={c.name} onClick={()=>setColor(c.name)} style={{background:c.hex}}/>)}</div><div className="option-title">TAMANHO <button className="size-guide" onClick={()=>toast.info("Guia: camisetas P  chest  92–98 cm · M  98–104 cm · G 104–110 cm · GG 110–118 cm. Para calçados, consulte a numeração habitual.")}>Guia de tamanhos</button></div><div className="size-options">{selected.sizes.map(s=><button key={s} className={size===s?"size-selected":""} onClick={()=>setSize(s)}>{s}</button>)}</div>{!size&&<small className="select-hint">Selecione seu tamanho para continuar.</small>}<div className="modal-actions"><div className="qty"><button onClick={()=>setQty(Math.max(1,qty-1))}><Minus size={14}/></button><span>{qty}</span><button onClick={()=>setQty(Math.min(selected.stock,qty+1))}><Plus size={14}/></button></div><button className="btn btn-orange" onClick={()=>buySelected(false)}>ADICIONAR À SACOLA</button><button className="icon-btn modal-heart" onClick={()=>toggleWish(selected.id)}><Heart fill={wish.includes(selected.id)?"currentColor":"none"}/></button></div><button className="buy-now" onClick={()=>buySelected(true)}>COMPRAR AGORA →</button><div className="delivery-info"><Truck size={17}/> Frete grátis em compras acima de R$ 299</div><details><summary>Detalhes do produto</summary><p>{selected.description}</p></details><details><summary>Entrega e devoluções</summary><p>Prazo e frete calculados no resumo demonstrativo. Trocas em até 30 dias conforme política da loja.</p></details><details><summary>Cuidados com a peça</summary><p>Siga as instruções da etiqueta. Lave com cores semelhantes e evite alvejantes.</p></details></div></section></div>}
- </div>
+const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const categoryMatch: Record<string, string[]> = {
+  "Todos": [],
+  "Roupas": ["clothes", "Vestuário", "Roupas"],
+  "Vestuário": ["clothes", "Vestuário", "Roupas"],
+  "Calçados": ["shoes", "Calçados"],
+  "Acessórios": ["accessories", "Acessórios"],
+  "Equipamentos": ["equipment", "Equipamentos"],
+};
+
+export function AthlexStore({ initialCategory = "Todos" }: { initialCategory?: string }) {
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState(initialCategory);
+  const [sort, setSort] = useState("recent");
+  const [maxPrice, setMaxPrice] = useState("1500");
+
+  useEffect(() => {
+    let active = true;
+    getActiveProducts()
+      .then((items) => { if (active) setProducts(items); })
+      .catch(() => { if (active) setError("Não foi possível carregar o catálogo. Tente novamente em instantes."); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const categories = categoryMatch[category] ?? [category];
+    return products
+      .filter((p) => !categories.length || categories.includes(p.category))
+      .filter((p) => p.title.toLowerCase().includes(query.trim().toLowerCase()))
+      .filter((p) => p.price <= Number(maxPrice || 1500))
+      .sort((a, b) => sort === "price-asc" ? a.price - b.price
+        : sort === "price-desc" ? b.price - a.price
+        : new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  }, [products, category, query, sort, maxPrice]);
+
+  const categories = [
+    { name: "Roupas", image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=900&q=85" },
+    { name: "Calçados", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85" },
+    { name: "Acessórios", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" },
+  ];
+
+  return <div className="min-h-screen bg-[#090909] text-white">
+    <div className="bg-white px-3 py-2 text-center text-[10px] font-bold tracking-[.18em] text-black sm:text-xs">FRETE GRÁTIS A PARTIR DE R$ 299 · TROCA FACILITADA</div>
+    <StoreHeader />
+    {category === "Todos" && <main>
+      <section className="relative isolate min-h-[560px] overflow-hidden bg-[#171717] sm:min-h-[660px]">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=2200&q=90" alt="Coleção masculina ATHLEX" className="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-70" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/55 to-black/10" />
+        <div className="mx-auto flex min-h-[560px] max-w-7xl items-end px-5 pb-16 pt-24 sm:min-h-[660px] sm:px-8 sm:pb-24">
+          <div className="max-w-2xl">
+            <p className="text-[10px] font-bold tracking-[.35em] text-white/65 sm:text-xs">ATHLEX · NOVA TEMPORADA</p>
+            <h1 className="mt-5 text-5xl font-black leading-[.92] tracking-[-.06em] sm:text-7xl lg:text-8xl">VISTA SUA<br/>ATITUDE.</h1>
+            <p className="mt-6 max-w-md text-sm leading-6 text-white/70 sm:text-base">Streetwear, sneakers e essenciais para acompanhar o seu ritmo. Encontre sua próxima peça.</p>
+            <a href="#catalogo" className="mt-8 inline-flex items-center gap-3 bg-white px-6 py-4 text-xs font-black tracking-[.12em] text-black transition hover:bg-zinc-200">EXPLORAR COLEÇÃO <ArrowUpRight className="h-4 w-4"/></a>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-20">
+        <div className="mb-7 flex items-end justify-between"><div><p className="text-[10px] tracking-[.25em] text-zinc-500">ESCOLHA SUA LINHA</p><h2 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">Explore por categoria</h2></div></div>
+        <div className="grid gap-3 sm:grid-cols-3">{categories.map((c) => <button key={c.name} onClick={() => { setCategory(c.name); document.getElementById("catalogo")?.scrollIntoView({ behavior: "smooth" }); }} className="group relative h-64 overflow-hidden bg-zinc-900 text-left sm:h-80"><img src={c.image} alt={c.name} className="h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-90"/><div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"/><span className="absolute bottom-5 left-5 text-xl font-black uppercase tracking-tight">{c.name}<ArrowUpRight className="ml-2 inline h-4 w-4"/></span></button>)}</div>
+      </section>
+    </main>}
+    <section id="catalogo" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 sm:px-6 lg:py-16">
+      <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-7 sm:flex-row sm:items-end">
+        <div><p className="text-[10px] tracking-[.25em] text-zinc-500">A CURADORIA ATHLEX</p><h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{category === "Todos" ? "Todos os produtos" : category}</h2><p className="mt-2 text-sm text-zinc-500">{filtered.length} produtos disponíveis</p></div>
+        <div className="grid gap-2 sm:grid-cols-[minmax(220px,1fr)_150px_140px]">
+          <label className="flex items-center gap-2 border border-white/15 bg-white/[.03] px-3"><Search className="h-4 w-4 text-zinc-500"/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar produto" className="h-11 w-full bg-transparent text-sm outline-none placeholder:text-zinc-600"/></label>
+          <select value={sort} onChange={(e) => setSort(e.target.value)} className="h-11 border border-white/15 bg-[#111] px-3 text-sm outline-none"><option value="recent">Mais recentes</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select>
+          <select value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className="h-11 border border-white/15 bg-[#111] px-3 text-sm outline-none"><option value="1500">Qualquer preço</option><option value="200">Até R$ 200</option><option value="400">Até R$ 400</option><option value="700">Até R$ 700</option></select>
+        </div>
+      </div>
+      <div className="mt-5 flex flex-wrap gap-2">{["Todos","Roupas","Calçados","Acessórios"].map((c) => <button key={c} onClick={() => setCategory(c)} className={"border px-4 py-2 text-xs font-bold transition " + (category === c ? "border-white bg-white text-black" : "border-white/15 text-zinc-400 hover:border-white/50 hover:text-white")}>{c}</button>)}</div>
+      {loading ? <div className="grid grid-cols-2 gap-3 py-10 sm:grid-cols-3 lg:grid-cols-4">{Array.from({length:8},(_,i)=><div key={i} className="animate-pulse"><div className="aspect-[3/4] bg-white/[.06]"/><div className="mt-3 h-3 w-2/3 bg-white/[.06]"/><div className="mt-2 h-3 w-1/3 bg-white/[.06]"/></div>)}</div>
+      : error ? <div className="py-20 text-center text-sm text-zinc-400">{error}</div>
+      : filtered.length ? <div className="mt-7 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">{filtered.map((p) => <Link key={p.id} to="/product/$id" params={{id:p.id}} className="group min-w-0"><div className="relative aspect-[3/4] overflow-hidden bg-[#171717]"><img src={primaryImage(p)} alt={p.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/><span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center bg-white text-black opacity-0 transition group-hover:opacity-100"><ArrowUpRight className="h-4 w-4"/></span></div><div className="pt-3"><p className="truncate text-sm font-bold">{p.title}</p><p className="mt-1 text-[11px] text-zinc-500">{categoryLabels[p.category] ?? p.category}</p><p className="mt-2 text-sm font-semibold">{money(p.price)}</p></div></Link>)}</div>
+      : <div className="py-20 text-center"><SlidersHorizontal className="mx-auto h-7 w-7 text-zinc-600"/><p className="mt-4 font-bold">Nenhum produto encontrado</p><p className="mt-1 text-sm text-zinc-500">Ajuste os filtros ou escolha outra categoria.</p></div>}
+    </section>
+    <section className="border-y border-white/10 bg-white/[.025]"><div className="mx-auto grid max-w-7xl gap-7 px-5 py-10 sm:grid-cols-3 sm:px-8"><Benefit icon={<ShieldCheck/>} title="Compra segura" copy="Seus dados protegidos em todas as etapas."/><Benefit icon={<Truck/>} title="Entrega nacional" copy="Enviamos para todo o Brasil."/><Benefit icon={<RotateCcw/>} title="Troca facilitada" copy="Suporte para comprar com tranquilidade."/></div></section>
+    <footer className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between sm:px-8"><b className="text-lg tracking-tight text-white">ATHLEX<span className="text-zinc-500">.</span></b><span>Moda urbana. Feita para acompanhar seu movimento.</span><span>© {new Date().getFullYear()} ATHLEX</span></footer>
+  </div>;
+}
+
+function Benefit({icon,title,copy}:{icon:ReactNode;title:string;copy:string}) {
+  return <div className="flex items-start gap-4">{<span className="text-zinc-400">{icon}</span>}<div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs text-zinc-500">{copy}</p></div></div>;
 }
