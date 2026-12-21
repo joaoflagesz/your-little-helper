@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Search, SlidersHorizontal, Truck, ShieldCheck, RotateCcw } from "lucide-react";
 import { StoreHeader } from "@/components/store-shell";
@@ -93,6 +93,6 @@ export function AthlexStore({ initialCategory = "Todos" }: { initialCategory?: s
   </div>;
 }
 
-function Benefit({icon,title,copy}:{icon:React.ReactNode;title:string;copy:string}) {
+function Benefit({icon,title,copy}:{icon:ReactNode;title:string;copy:string}) {
   return <div className="flex items-start gap-4">{<span className="text-zinc-400">{icon}</span>}<div><p className="text-sm font-bold">{title}</p><p className="mt-1 text-xs text-zinc-500">{copy}</p></div></div>;
 }
